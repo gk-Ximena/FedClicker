@@ -22,3 +22,7 @@ src-tauri/gen/schemas/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Vite
+dist-ssr/
+*.local
