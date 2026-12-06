@@ -69,3 +69,22 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - Saved the More clicks and Super Boost icons from Figma in `src/assets/icons/` for the next step.
 
 **Next:** the upgrade cards and buying upgrades on `feature/upgrades`.
+
+---
+
+## Step 4 — Upgrades
+
+**Branch:** `feature/upgrades` → `develop`
+
+- Added the two upgrade cards from Figma, using the icons exported in Step 3:
+  - **More clicks** — 2,500 clicks, one-time: every tap is worth +5 more (1 → 6).
+  - **Super Boost** — 5,000 clicks, every tap is worth ×10 for 30 seconds. Can be bought again once it ends.
+- **Spending** takes clicks from the balance only. The total in the header never goes down.
+- **Card states:** *affordable* (hover and press feedback), *too expensive* (muted, can't click), *bought* (shows "Owned"), *boost running* (shows the seconds left and pulses softly).
+- While a boost runs, the header shows **"Boost x10 · 27s"**, using the row saved in Step 3.
+- The floating number shows what each tap was really worth (+1, +6, +60…).
+- **Game logic moved to `src/game/`:** `upgrades.ts` holds the upgrade list and balancing numbers, and `gameState.ts` holds all the game state in one object, changed by a reducer (`tap`, `buy`, `tick`). This keeps the rules in one place and makes saving easy later.
+- Card text is black, like the header, for contrast. Icons keep their Figma colors since they're decorative (the card names say what they are).
+- Tested the whole flow in a browser: buying at exactly 2,500, +6 per tap after, +60 during a boost, the countdown, the boost ending at 30 s, and disabled cards ignoring clicks.
+
+**Next:** saving progress on your computer, on `feature/save-progress`.

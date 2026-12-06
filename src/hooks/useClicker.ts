@@ -1,23 +1,53 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useReducer, useState } from "react";
+import {
+  gameReducer,
+  getClickValue,
+  getUpgradeStatus,
+  initialGameState,
+  isBoostActive,
+} from "../game/gameState";
+import type { UpgradeId } from "../game/upgrades";
 
-/**
- * Holds the game's click numbers.
- *
- * - `totalClicks`: every click ever earned. Shown in the header. Never goes down.
- * - `balance`: clicks the player can spend on upgrades. Goes down when they buy one
- *   (spending arrives with the upgrades step).
- * - `clickValue`: how many clicks one tap is worth. Upgrades will raise it.
- */
+/** Connects the game logic (src/game) to React. */
 export function useClicker() {
-  const [totalClicks, setTotalClicks] = useState(0);
-  const [balance, setBalance] = useState(0);
-  const [clickValue] = useState(1);
+  const [state, dispatch] = useReducer(gameReducer, initialGameState);
+  // Current time, refreshed while a boost runs so the countdown updates.
+  const [now, setNow] = useState(() => Date.now());
 
+  useEffect(() => {
+    if (state.boostEndsAt === null) return;
+    const timer = setInterval(() => {
+      const t = Date.now();
+      setNow(t);
+      dispatch({ type: "tick", now: t });
+    }, 250);
+    return () => clearInterval(timer);
+  }, [state.boostEndsAt]);
+
+  /** Tap Fed. Returns how many clicks the tap was worth (for the floating "+N"). */
   const tap = useCallback(() => {
-    setTotalClicks((n) => n + clickValue);
-    setBalance((n) => n + clickValue);
-    return clickValue;
-  }, [clickValue]);
+    const t = Date.now();
+    dispatch({ type: "tap", now: t });
+    return getClickValue(state, t);
+  }, [state]);
 
-  return { totalClicks, balance, clickValue, tap };
+  const buy = useCallback((id: UpgradeId) => {
+    const t = Date.now();
+    setNow(t);
+    dispatch({ type: "buy", id, now: t });
+  }, []);
+
+  const boostActive = isBoostActive(state, now);
+  const boostSecondsLeft = boostActive ? Math.ceil((state.boostEndsAt! - now) / 1000) : 0;
+
+  return {
+    totalClicks: state.totalClicks,
+    balance: state.balance,
+    clickValue: getClickValue(state, now),
+    boostActive,
+    boostSecondsLeft,
+    statusOf: (id: UpgradeId) => getUpgradeStatus(state, id, now),
+    tap,
+    buy,
+  };
 }
