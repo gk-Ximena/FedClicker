@@ -1,116 +1,145 @@
-.logo.vite:hover {
-  filter: drop-shadow(0 0 2em #747bff);
-}
-
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafb);
-}
+/* Colors from the Figma design (see docs/game-design-document.md). */
 :root {
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  line-height: 24px;
-  font-weight: 400;
+  --ground: #463d31;
+  --panel: #50483d;
+  --header: #9e9b96;
+  --text-light: #ffffff;
+  --text-dark: #1c1a17; /* near-black on the gray header: passes contrast (7.6:1) */
 
-  color: #0f0f0f;
-  background-color: #f6f6f6;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-weight: 700;
+  color: var(--text-light);
+  background-color: var(--ground);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  -webkit-text-size-adjust: 100%;
 }
 
-.container {
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
   margin: 0;
-  padding-top: 10vh;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+}
+
+.game {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  text-align: center;
+  height: 100%;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: 0.75s;
-}
-
-.logo.tauri:hover {
-  filter: drop-shadow(0 0 2em #24c8db);
-}
-
-.row {
+/* Header: 63 px */
+.header {
+  flex: 0 0 63px;
   display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 10px;
+  background: var(--header);
+  color: var(--text-dark);
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+.header__label {
+  font-size: 14px;
+  opacity: 0.75;
 }
 
-a:hover {
-  color: #535bf2;
+.header__total {
+  font-size: 24px;
 }
 
-h1 {
-  text-align: center;
+/* Stage: from the header down to 348 px */
+.stage {
+  position: relative;
+  flex: 0 0 285px;
+  display: grid;
+  place-items: center;
+  background: var(--ground);
 }
 
-input,
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  color: #0f0f0f;
-  background-color: #ffffff;
-  transition: border-color 0.25s;
-  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.2);
-}
-
-button {
+.fed-button {
+  padding: 0;
+  border: none;
+  background: none;
   cursor: pointer;
+  border-radius: 50%;
+  transition: transform 80ms ease-out;
 }
 
-button:hover {
-  border-color: #396cd8;
-}
-button:active {
-  border-color: #396cd8;
-  background-color: #e8e8e8;
+/* Pressed state: Fed squashes */
+.fed-button:active {
+  transform: scale(1.08, 0.88);
 }
 
-input,
-button {
-  outline: none;
+.fed-button:focus-visible {
+  outline: 3px solid var(--text-light);
+  outline-offset: 6px;
 }
 
-#greet-input {
-  margin-right: 5px;
+.fed {
+  display: block;
+  width: 150px;
+  height: auto;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color: #f6f6f6;
-    background-color: #2f2f2f;
+/* Floating "+1": drifts up and fades */
+.float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  pointer-events: none;
+  animation: float-up 700ms ease-out forwards;
+}
+
+@keyframes float-up {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -250%);
+  }
+}
 
-  a:hover {
-    color: #24c8db;
+@media (prefers-reduced-motion: reduce) {
+  .fed-button {
+    transition: none;
   }
+  .float {
+    animation-name: fade-out;
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}
 
-  input,
-  button {
-    color: #ffffff;
-    background-color: #0f0f0f98;
-  }
-  button:active {
-    background-color: #0f0f0f69;
-  }
+/* Balance line + upgrade panel */
+.panel {
+  flex: 1;
+  padding: 12px;
+  background: var(--panel);
+  overflow-y: auto;
+}
+
+.balance {
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+
+.panel__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.panel__empty {
+  margin: 0;
+  font-size: 13px;
+  opacity: 0.7;
 }

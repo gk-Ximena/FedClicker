@@ -32,3 +32,20 @@ npm run tauri dev
 ```
 
 **Next:** replace the starter screen with Fed and a working click counter on `feature/click-counter`.
+
+---
+
+## Step 2 — Fed and the click counter
+
+**Branch:** `feature/click-counter` → `develop`
+
+- Replaced the template's starter screen with the game layout from Figma: **header** (63 px, total clicks), **stage** (down to 348 px, Fed in the middle) and the **upgrade panel** with the balance line.
+- **Fed** is drawn as an SVG from simple shapes (head `#857A61`, torso `#D9D9D9`). It's a placeholder until the Figma export is swapped in.
+- **Tapping Fed** adds 1 to the total clicks and the balance. Tapping with the mouse or with Enter/Space on the keyboard both work.
+- A **floating "+1"** appears where you click, drifts up and fades. Fed **squashes** while pressed.
+- Game state lives in a `useClicker` hook (`totalClicks`, `balance`, `clickValue`), so upgrades can plug in next.
+- Used the accessibility fix from the design: **near-black text on the gray header** instead of white.
+- Respects "reduce motion": the +1 just fades instead of moving.
+- Removed the template's logos and the unused `greet` Rust command.
+
+**Next:** the first two upgrades, More clicks and Super Boost, on `feature/upgrades`.
