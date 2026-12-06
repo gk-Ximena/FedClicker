@@ -15,7 +15,8 @@
         "title": "Fed Clicker",
         "width": 398,
         "height": 572,
-        "resizable": false
+        "resizable": false,
+        "decorations": false
       }
     ],
     "security": {

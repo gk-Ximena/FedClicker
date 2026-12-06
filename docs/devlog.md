@@ -49,3 +49,23 @@ npm run tauri dev
 - Removed the template's logos and the unused `greet` Rust command.
 
 **Next:** the first two upgrades, More clicks and Super Boost, on `feature/upgrades`.
+
+---
+
+## Step 3 — Match the Figma design
+
+**Branch:** `feature/match-figma` → `develop`
+
+Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what didn't match:
+
+- **Fed:** replaced the placeholder drawing with the real Fed, exported from the Figma "Pet" frame as `src/assets/fed.svg`. Fed now stands on the top edge of the upgrade panel, as in the design, and squashes from the feet when tapped.
+- **Font:** switched to **Intel One Mono** (Medium, SemiBold, Bold), bundled with `@fontsource/intel-one-mono` so it works offline.
+- **Header:** profile square on the left (placeholder), total clicks at 32 px, a row reserved for the boost label (e.g. "Boost x2") so nothing jumps when a boost starts, and the **X** close button on the right.
+- **Window:** removed the system title bar (`decorations: false`) to match the design. The header is now the drag handle, and the X closes the app. Added the `allow-close` and `allow-start-dragging` permissions.
+- **Upgrade panel:** "UPGRADES" heading and the balance between two lines, exact sizes from Figma. Custom scrollbar (6 px track, 8 px thumb) like the Figma "Scroller".
+- **+1:** now 16 px, like the design.
+- **Colors:** used the same #D9D9D9 overlays at Figma's opacities (60% header, 7% panel, 70% profile).
+- **Kept from the accessibility check:** header text is black instead of Figma's white (white on the gray header is only 2.77:1).
+- Saved the More clicks and Super Boost icons from Figma in `src/assets/icons/` for the next step.
+
+**Next:** the upgrade cards and buying upgrades on `feature/upgrades`.
