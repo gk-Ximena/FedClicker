@@ -1,13 +1,16 @@
-/* Colors from the Figma design (see docs/game-design-document.md). */
+/* Values from the Figma file "Fed clicker", frame "Incremental" (398 × 572).
+   Figma layers use #D9D9D9 at different opacities over the brown ground, so the
+   same overlays are used here. */
 :root {
   --ground: #463d31;
-  --panel: #50483d;
-  --header: #9e9b96;
+  --overlay: 217, 217, 217; /* #D9D9D9 */
   --text-light: #ffffff;
-  --text-dark: #1c1a17; /* near-black on the gray header: passes contrast (7.6:1) */
+  /* Accessibility fix from the design doc: white on the gray header is only 2.77:1,
+     so header text uses near-black (7.6:1), like the X in Figma. */
+  --text-on-header: #000000;
 
-  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
-  font-weight: 700;
+  font-family: "Intel One Mono", ui-monospace, Consolas, monospace;
+  font-weight: 600;
   color: var(--text-light);
   background-color: var(--ground);
   -webkit-font-smoothing: antialiased;
@@ -32,41 +35,91 @@ body,
   height: 100%;
 }
 
-/* Header: 63 px */
-.header {
-  flex: 0 0 63px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: var(--header);
-  color: var(--text-dark);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-.header__label {
-  font-size: 14px;
-  opacity: 0.75;
+/* ---------- Header (63 px) ---------- */
+.header {
+  position: relative;
+  flex: 0 0 63px;
+  background: rgba(var(--overlay), 0.6);
+  color: var(--text-on-header);
+}
+
+.header__profile {
+  position: absolute;
+  left: 12px;
+  top: 9px;
+  width: 45px;
+  height: 45px;
+  border-radius: 5px;
+  background: rgba(var(--overlay), 0.7);
+}
+
+/* Total + boost stay in fixed rows so nothing jumps when a boost starts */
+.header__info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
 }
 
 .header__total {
-  font-size: 24px;
+  font-size: 32px;
+  line-height: 41px;
 }
 
-/* Stage: from the header down to 348 px */
+.header__boost {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 22px;
+}
+
+.header__close {
+  position: absolute;
+  right: 1px;
+  top: 9px;
+  width: 25px;
+  height: 21px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-on-header);
+  font: 700 24px/21px "Intel One Mono", ui-monospace, monospace;
+  cursor: pointer;
+}
+
+.header__close:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.header__close:focus-visible {
+  outline: 2px solid var(--text-on-header);
+}
+
+/* ---------- Stage (63 → 348 px): Fed stands on the panel ---------- */
 .stage {
   position: relative;
   flex: 0 0 285px;
-  display: grid;
-  place-items: center;
-  background: var(--ground);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
 .fed-button {
+  display: block;
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
-  border-radius: 50%;
+  transform-origin: 50% 100%; /* squash from the feet */
   transition: transform 80ms ease-out;
 }
 
@@ -77,20 +130,19 @@ body,
 
 .fed-button:focus-visible {
   outline: 3px solid var(--text-light);
-  outline-offset: 6px;
+  outline-offset: 4px;
+  border-radius: 12px;
 }
 
 .fed {
   display: block;
-  width: 150px;
-  height: auto;
 }
 
 /* Floating "+1": drifts up and fades */
 .float {
   position: absolute;
   transform: translate(-50%, -50%);
-  font-size: 20px;
+  font-size: 16px;
   pointer-events: none;
   animation: float-up 700ms ease-out forwards;
 }
@@ -120,26 +172,60 @@ body,
   }
 }
 
-/* Balance line + upgrade panel */
+/* ---------- Upgrade panel (348 → 572 px) ---------- */
 .panel {
   flex: 1;
-  padding: 12px;
-  background: var(--panel);
+  min-height: 0;
+  padding: 0 10px 0 12px; /* + 25 px scrollbar = cards end at 363 px, as in Figma */
+  background: rgba(var(--overlay), 0.07);
   overflow-y: auto;
-}
-
-.balance {
-  margin: 0 0 12px;
-  font-size: 14px;
+  scrollbar-gutter: stable; /* keep the scrollbar's space even before there's anything to scroll */
 }
 
 .panel__title {
-  margin: 0 0 8px;
-  font-size: 16px;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 41px;
 }
 
-.panel__empty {
-  margin: 0;
-  font-size: 13px;
-  opacity: 0.7;
+.panel__balance {
+  display: flex;
+  height: 29px;
+  margin-top: 1px;
+}
+
+.panel__amount {
+  flex: 0 0 100px;
+  font-size: 20px;
+  line-height: 29px;
+  text-align: center;
+}
+
+.panel__line {
+  flex: 1;
+  height: 2px;
+  margin-top: 20.5px;
+  background: var(--text-light);
+}
+
+/* Custom scrollbar: 6 px track, 8 px thumb, like the Figma "Scroller" */
+.panel::-webkit-scrollbar {
+  width: 25px;
+}
+
+.panel::-webkit-scrollbar-track {
+  margin: 12px 0 11px;
+  border-left: 8px solid transparent;
+  border-right: 11px solid transparent;
+  border-radius: 10px;
+  background: rgba(var(--overlay), 0.15) padding-box;
+}
+
+.panel::-webkit-scrollbar-thumb {
+  min-height: 21px;
+  border-left: 8px solid transparent;
+  border-right: 9px solid transparent;
+  border-radius: 10px;
+  background: rgba(var(--overlay), 0.6) padding-box;
 }
