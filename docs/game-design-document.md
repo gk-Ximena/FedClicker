@@ -2,16 +2,18 @@
 
 ## High Level
 
-Fed Clicker is a small, cozy clicker game with a desktop-pet feel. You tap Fed, your pet, to earn clicks, then spend them on upgrades that make each tap worth more, unlocking new resources (like auto-click) and leveling Fed up until you reach the end. It's a stress-relieving mini game for quick breaks that sits in a small window next to your other apps, with all progress saved locally on your computer.
+Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy little creature, lives in a small cozy window next to your other apps. You take care of Fed with snacks, naps and toys: they earn clicks while the game is open, and tapping Fed on a break speeds things up. As Fed levels up, it changes look, its little scene grows, and new upgrades and cosmetics unlock. After about a week of relaxed play you reach the ending, and you can keep playing afterwards.
 
 | | |
 |---|---|
-| **Platform** | itch.io (planned) |
-| **Engine** | Tauri, with React under consideration (same approach as Musicfy) |
+| **Platform** | Windows, on itch.io |
+| **Engine** | Tauri + React (TypeScript) |
 | **Design tool** | Figma |
-| **Genre** | Incremental / Clicker |
+| **Genre** | Idle / Incremental, desktop companion |
+| **Price** | Free / pay what you want |
+| **Languages** | English and Spanish |
 | **Save system** | Local, on the player's computer |
-| **Status** | Design concept done; playable build next |
+| **Status** | Playable build: tapping, two upgrades, boost |
 | **Expected release** | *To be set* |
 
 ---
@@ -23,87 +25,94 @@ Fed Clicker is a small, cozy clicker game with a desktop-pet feel. You tap Fed, 
 - Ship a complete, playable build on itch.io.
 - Reach a first set of downloads and player reviews on itch.io (set specific numbers).
 - Finish with a polished game worthy of including in my portfolio.
-- Gain hands-on experience shipping a desktop app with Tauri.
+- Document the whole build on GitHub, step by step.
 
 ---
 
 ## Gameplay Pillars
 
-- The theme feels cozy and relaxing.
-- The narrative is simple and progressive.
-- The game is low-pressure: no fail states, no punishment for stepping away.
-- It stays small and unobtrusive so it can be played alongside other windows and tabs.
+- **Cozy and calm.** Nothing flashes, nothing pressures. No fail states, no punishment for stepping away.
+- **A companion, not a chore.** Mostly idle: it progresses on its own while open, and tapping is an optional, satisfying break.
+- **Small and unobtrusive.** A small window, plus a mini mode that can sit on top of other apps.
+- **Caring for Fed.** Every upgrade is something you do for Fed (a snack, a nap, a toy), and you see Fed and its little world grow.
+- **Simple and progressive.** Clear goals, a short journey (about a week), a real ending, and freedom to keep playing.
 
 ---
 
 ## Narrative
 
-- The player taps Fed, and at certain click milestones they can level Fed up, until Fed reaches its final stage and the player wins.
-- Along the way, the player unlocks new resources, such as an auto-clicker, at set milestones, making progress feel steady and rewarding.
+- Fed is a calm, gentle little friend. You look after it, and in return it grows through a few stages until it reaches its final form: that's the ending.
+- Along the way, Fed's little scene fills up (plants, lights, furniture), and new upgrades and cosmetics unlock.
+- After the ending, the player can keep playing: collect the remaining cosmetics, keep growing the numbers, or simply keep Fed company.
 
 ---
 
 ## Core Mechanics
 
-- **Tap:** each tap on Fed adds clicks to the total. A floating "+1" drifts up and fades, and Fed squashes on press.
-- **Balance:** clicks are also a currency, spent on upgrades.
-- **Upgrades:**
+- **Tap:** each tap on Fed adds clicks. A floating "+N" drifts up and fades, and Fed squashes gently.
+- **Idle:** auto-click upgrades earn clicks on their own, **only while the game is open** (also when minimized or in mini mode). Nothing is earned while the game is closed.
+- **Balance:** clicks are also the currency for upgrades. The total never goes down.
+- **Upgrades:** themed around caring for Fed, with the effect written underneath (e.g. "Warm tea — +5 per click"). Current upgrades (to be renamed to the theme):
 
-| Upgrade | Effect |
-|---|---|
-| More clicks | +5 per click |
-| Super Boost | ×10 per click for 30 seconds |
-| Auto-click | Unlockable resource — *details to be designed* |
+| Upgrade | Cost | Effect |
+|---|---|---|
+| More clicks | 2,500 | +5 per click, one-time |
+| Super Boost | 5,000 | ×10 per click for 30 seconds, can be bought again |
+| Auto-click | *TBD* | Earns clicks by itself — *to be designed* |
 
-- **Leveling Fed:** *milestones and stages to be designed.*
+- **Leveling Fed:** at set milestones Fed reaches a new stage. Each level can give: a new look for Fed, new upgrades, cosmetics (hats, outfits, decorations) and new things in the scene.
+- **Pacing:** the ending should take about **a week** of idle play with occasional taps. Prices will be tuned to fit (2,500 taps for the first upgrade is too slow for this pace).
+
+---
+
+## Window and Modes
+
+- **Normal mode:** the 398 × 572 game window (header, Fed's scene, upgrade panel). No system title bar: drag by the header, close with the X.
+- **Mini mode:** a tiny window with just Fed and the count, which the player can pin on top of other apps.
+
+---
+
+## Audio
+
+- Soft sounds: a gentle pop on tap, a chime when buying.
+- Optional calm lofi background music.
+- Separate toggles for sounds and music.
 
 ---
 
 ## Visuals
 
-- A simple, small game window that does **not** cover the whole screen.
-- A warm, earthy color palette.
-- Fed and all on-screen icons are drawn from simple shapes in Figma.
-- Type is bold monospace.
+- **Dark-ish and cozy:** a dark, warm background so the window doesn't glare next to other apps, with **warm pastel** accents (cream, peach, soft sage, butter yellow) so it isn't plain brown. *Palette being explored in Figma.*
+- **A little scene** behind Fed (window, plant, rug...) that grows as Fed levels up.
+- **Soft texture:** subtle grain so flat colors feel warmer.
+- **Idle animations:** Fed blinks and breathes slowly while you're not tapping.
+- **Fed** is open to a redesign to fit the new palette and its calm, gentle personality.
+- **Font:** Intel One Mono (Medium, SemiBold, Bold).
+- **Figma:** UI built as components with variants and color variables, so the palette can change in one place.
 
 ### Screen Layout (398 × 572)
 
 | Area | Details |
 |---|---|
-| Header (63 px) | Profile button, total clicks, active boost label (only while a boost is active), close button |
-| Stage (to 348 px) | Fed in the middle, floating "+1" on each tap |
-| Balance | Clicks available to spend |
-| Upgrade panel | Scrolling cards, 351 × 59 px, 10 px radius, 12 px side margins. States: affordable, too expensive, bought |
+| Header (63 px) | Profile, total clicks, boost label while a boost runs ("Boost x10 · 27s"), close button |
+| Stage (to 348 px) | Fed standing on the panel edge, floating "+N" on each tap |
+| Upgrade panel | "UPGRADES", balance between two lines, scrolling cards (351 × 59 px, 10 px radius) |
+| Card states | Affordable, too expensive, bought ("Owned"), boost running (seconds left) |
 
-### Color Palette
+### Accessibility
 
-| Element | Color |
-|---|---|
-| Ground | `#463D31` |
-| Upgrade panel | `#50483D` |
-| Header and cards | `#9E9B96` |
-| Fed's head | `#857A61` |
-| Fed's torso | `#D9D9D9` |
-| Cursor icon | `#2D6BC2` |
-| Boost arrow | `#54994A` |
-
-### Accessibility Fixes (WCAG check, first version)
-
-| Issue | Contrast | Fix |
-|---|---|---|
-| White text on header and cards | 2.77:1 — fails | Darken card fill to about `#625B50` (6.7:1), or use near-black text (7.6:1) |
-| Green boost arrow on a card | 1.26:1 — fails | Lighten to about `#7BC86C` |
-| Blue cursor ring on a card | 1.9:1 — fails | Lighten to about `#6FA8F5`, or put the icon on a dark circle |
-| White text on upgrade panel | 9.0:1 — passes | — |
+- Text on light surfaces must be dark (white on the current gray was only 2.77:1).
+- Every text color is checked against WCAG AA (4.5:1) when the new palette is chosen.
+- Icons are decorative (the card names say what they are).
+- Keyboard: Fed and the cards work with Tab, Enter and Space. "Reduce motion" turns off movement.
 
 ### Illustrations
 
 | Area | Illustration |
 |---|---|
-| Main game screen | *(insert fed-clicker.webp)* |
-| Wireframe | *(insert wireframe)* |
-| Fed — stage 1 | *(insert image)* |
-| Fed — final stage | *(insert image)* |
+| Main game screen | *(insert screenshot)* |
+| Fed — stages | *(insert images)* |
+| Mini mode | *(insert image)* |
 
 ---
 
@@ -114,9 +123,9 @@ Fed Clicker is a small, cozy clicker game with a desktop-pet feel. You tap Fed, 
 | **Age** | All ages |
 | **Gender** | All genders |
 | **Values** | Love to chill and relax. Not fans of hard games. Want a game that helps them calm down. |
-| **Where to find them** | Instagram and social media in general; groups devoted to farming games. |
-| **How we serve their needs** | A mini game that can be played at the same time as using other tabs and apps. |
-| **Other notes** | Most likely playing on PC. |
+| **Where to find them** | Instagram and social media in general; groups devoted to farming and cozy games. |
+| **How we serve their needs** | A calm companion that sits next to their work and progresses by itself. |
+| **Other notes** | PC (Windows). English and Spanish speakers. |
 
 ---
 
@@ -125,21 +134,29 @@ Fed Clicker is a small, cozy clicker game with a desktop-pet feel. You tap Fed, 
 1. **Scratch-off incremental game**
 2. **One More Pack**
 
+*Market research in progress — more games and lessons to be added.*
+
 ---
 
 ## Timeline
 
-*Subject to change. The original plan (release by Oct 30, 2026) has passed; new dates to be set.*
+*Subject to change. New dates to be set.*
 
-| Milestone | Status | Dates |
-|---|---|---|
-| Character, screen and UI design (Figma) | Done | — |
-| Design missing states: card pressed, too expensive, bought, boost active | Next | *TBD* |
-| Prototype tap, floating "+1" and purchase in Figma | Next | *TBD* |
-| Sounds | To do | *TBD* |
-| Playable build: click counter and two upgrades | To do | *TBD* |
-| Auto-click and Fed leveling | To do | *TBD* |
-| Animations | To do | *TBD* |
-| Testing | To do | *TBD* |
-| Deployment to itch.io | To do | *TBD* |
-| Promotion on social media | To do | *TBD* |
+| Milestone | Status |
+|---|---|
+| Character, screen and UI design (Figma) | Done |
+| Project setup, Tauri + React | Done |
+| Fed, click counter, layout | Done |
+| Match the Figma design | Done |
+| Upgrades: More clicks, Super Boost | Done (in review) |
+| Figma components, card states, new palette | In progress |
+| Market research | In progress |
+| Save progress | To do |
+| Auto-click and Fed leveling | To do |
+| Themed upgrades, cosmetics, scene | To do |
+| Mini mode | To do |
+| Sounds and music | To do |
+| Spanish translation | To do |
+| Testing and balancing | To do |
+| Deployment to itch.io | To do |
+| Promotion on social media | To do |
