@@ -82,7 +82,7 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 
 ## Visuals
 
-- **Dark-ish and cozy:** a dark, warm background so the window doesn't glare next to other apps, with **warm pastel** accents (cream, peach, soft sage, butter yellow) so it isn't plain brown. *Palette being explored in Figma.*
+- **Dark-ish and cozy:** a dark, warm background so the window doesn't glare next to other apps, with **warm pastel** accents so it isn't plain brown. Chosen palette: **Peach cocoa**: cocoa-brown surfaces (`#2B2422` ground, `#3B312C` header, `#4A3D37` cards), peach accents (`#F0BFA2`), cream text (`#F7E6D8`), sage and soft-blue icons. Fed: peach skin `#E7B394`, sage outfit `#B9D1AF`, clay shoes `#9A6A55`. Defined as color variables in Figma.
 - **A little scene** behind Fed (window, plant, rug...) that grows as Fed levels up.
 - **Soft texture:** subtle grain so flat colors feel warmer.
 - **Idle animations:** Fed blinks and breathes slowly while you're not tapping.
@@ -134,7 +134,11 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 1. **Scratch-off incremental game**
 2. **One More Pack**
 
-*Market research in progress — more games and lessons to be added.*
+3. **Rusty's Retirement**: the idle game that started the "bottom of your screen" trend.
+4. **Bongo Cat**: free desktop companion, earns from cosmetics.
+5. **Tiny Pasture** and **Spirit City: Lofi Sessions**: cozy desktop idlers with collecting.
+
+See [market research](market-research.md) for details and lessons.
 
 ---
 
@@ -149,8 +153,8 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 | Fed, click counter, layout | Done |
 | Match the Figma design | Done |
 | Upgrades: More clicks, Super Boost | Done (in review) |
-| Figma components, card states, new palette | In progress |
-| Market research | In progress |
+| Figma components, card states, new palette | Done |
+| Market research | Done |
 | Save progress | To do |
 | Auto-click and Fed leveling | To do |
 | Themed upgrades, cosmetics, scene | To do |
