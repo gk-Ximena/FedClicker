@@ -1,12 +1,12 @@
 # Fed Clicker
 
-A small, cozy clicker game with a desktop-pet feel. Tap Fed, your pet, to earn clicks, spend them on upgrades that make each tap worth more, unlock new resources like auto-click, and level Fed up until you reach the end.
+A calm, mostly idle desktop companion. Fed, a gentle little friend, lives in a small cozy window next to your other apps. Take care of Fed with snacks, naps and toys, watch it grow through a few stages, and reach the ending in about a week of relaxed play — then keep playing if you like.
 
-It's a stress-relieving mini game for quick breaks. It sits in a small window next to your other apps, and your progress is saved locally on your computer.
+Windows · free / pay what you want on itch.io · English and Spanish (planned).
 
 ## Status
 
-Design concept done (Figma). Playable build in progress.
+Playable build: tapping, two upgrades and a boost, in the Peach cocoa palette. Saving, auto-click and Fed's stages are next.
 
 ## Tech
 
@@ -17,6 +17,7 @@ Design concept done (Figma). Playable build in progress.
 ## Docs
 
 - [Game design document](docs/game-design-document.md)
+- [Market research](docs/market-research.md): desktop companion and cozy idle games
 - [Devlog](docs/devlog.md): every step of the build, documented as we go
 
 ## Branches

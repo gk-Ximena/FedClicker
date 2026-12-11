@@ -12,3 +12,168 @@ A step-by-step record of how Fed Clicker is built. Each entry links to the branc
 - Set up the branching plan: `main` for releases, `develop` for work in progress, and one `feature/` branch per step.
 
 **Next:** scaffold the Tauri app on `feature/tauri-setup`.
+
+---
+
+## Step 1 — Tauri + React setup
+
+**Branch:** `feature/tauri-setup` → `develop`
+
+- Scaffolded the app with `create-tauri-app` using the **React + TypeScript** template (Vite for the front end, Rust for the Tauri side).
+- Set the window to match the Figma screen: **398 × 572**, not resizable, titled "Fed Clicker".
+- Set the app name, description and author in `tauri.conf.json` and `Cargo.toml`.
+- Kept the template's starter screen for now, just to check the app runs.
+
+**How to run it:**
+
+```
+npm install
+npm run tauri dev
+```
+
+**Next:** replace the starter screen with Fed and a working click counter on `feature/click-counter`.
+
+---
+
+## Step 2 — Fed and the click counter
+
+**Branch:** `feature/click-counter` → `develop`
+
+- Replaced the template's starter screen with the game layout from Figma: **header** (63 px, total clicks), **stage** (down to 348 px, Fed in the middle) and the **upgrade panel** with the balance line.
+- **Fed** is drawn as an SVG from simple shapes (head `#857A61`, torso `#D9D9D9`). It's a placeholder until the Figma export is swapped in.
+- **Tapping Fed** adds 1 to the total clicks and the balance. Tapping with the mouse or with Enter/Space on the keyboard both work.
+- A **floating "+1"** appears where you click, drifts up and fades. Fed **squashes** while pressed.
+- Game state lives in a `useClicker` hook (`totalClicks`, `balance`, `clickValue`), so upgrades can plug in next.
+- Used the accessibility fix from the design: **near-black text on the gray header** instead of white.
+- Respects "reduce motion": the +1 just fades instead of moving.
+- Removed the template's logos and the unused `greet` Rust command.
+
+**Next:** the first two upgrades, More clicks and Super Boost, on `feature/upgrades`.
+
+---
+
+## Step 3 — Match the Figma design
+
+**Branch:** `feature/match-figma` → `develop`
+
+Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what didn't match:
+
+- **Fed:** replaced the placeholder drawing with the real Fed, exported from the Figma "Pet" frame as `src/assets/fed.svg`. Fed now stands on the top edge of the upgrade panel, as in the design, and squashes from the feet when tapped.
+- **Font:** switched to **Intel One Mono** (Medium, SemiBold, Bold), bundled with `@fontsource/intel-one-mono` so it works offline.
+- **Header:** profile square on the left (placeholder), total clicks at 32 px, a row reserved for the boost label (e.g. "Boost x2") so nothing jumps when a boost starts, and the **X** close button on the right.
+- **Window:** removed the system title bar (`decorations: false`) to match the design. The header is now the drag handle, and the X closes the app. Added the `allow-close` and `allow-start-dragging` permissions.
+- **Upgrade panel:** "UPGRADES" heading and the balance between two lines, exact sizes from Figma. Custom scrollbar (6 px track, 8 px thumb) like the Figma "Scroller".
+- **+1:** now 16 px, like the design.
+- **Colors:** used the same #D9D9D9 overlays at Figma's opacities (60% header, 7% panel, 70% profile).
+- **Kept from the accessibility check:** header text is black instead of Figma's white (white on the gray header is only 2.77:1).
+- Saved the More clicks and Super Boost icons from Figma in `src/assets/icons/` for the next step.
+
+**Next:** the upgrade cards and buying upgrades on `feature/upgrades`.
+
+---
+
+## Step 4 — Upgrades
+
+**Branch:** `feature/upgrades` → `develop`
+
+- Added the two upgrade cards from Figma, using the icons exported in Step 3:
+  - **More clicks** — 2,500 clicks, one-time: every tap is worth +5 more (1 → 6).
+  - **Super Boost** — 5,000 clicks, every tap is worth ×10 for 30 seconds. Can be bought again once it ends.
+- **Spending** takes clicks from the balance only. The total in the header never goes down.
+- **Card states:** *affordable* (hover and press feedback), *too expensive* (muted, can't click), *bought* (shows "Owned"), *boost running* (shows the seconds left and pulses softly).
+- While a boost runs, the header shows **"Boost x10 · 27s"**, using the row saved in Step 3.
+- The floating number shows what each tap was really worth (+1, +6, +60…).
+- **Game logic moved to `src/game/`:** `upgrades.ts` holds the upgrade list and balancing numbers, and `gameState.ts` holds all the game state in one object, changed by a reducer (`tap`, `buy`, `tick`). This keeps the rules in one place and makes saving easy later.
+- Card text is black, like the header, for contrast. Icons keep their Figma colors since they're decorative (the card names say what they are).
+- Tested the whole flow in a browser: buying at exactly 2,500, +6 per tap after, +60 during a boost, the countdown, the boost ending at 30 s, and disabled cards ignoring clicks.
+
+**Next:** saving progress on your computer, on `feature/save-progress`.
+
+---
+
+## Step 5 — Figma components, new vision and the Peach cocoa palette
+
+**Branch:** `feature/peach-cocoa` → `develop`
+
+**Planning.** Answered a round of design questions and updated the [game design document](game-design-document.md). Fed Clicker is now a **calm, mostly idle desktop companion**: warm pastels on a dark background, a little scene, soft texture, idle animations, a calm and gentle Fed, upgrades themed around caring for Fed, a mini mode, sounds and lofi music, English and Spanish, Windows, free / pay what you want, and about a week to the ending.
+
+**Research.** Wrote [market research](market-research.md) on desktop companion and cozy idle games (Rusty's Retirement, Bongo Cat, Tiny Pasture, Spirit City, Cast n Chill...). Key lessons: a clear hook, a first-class mini mode, calm audio by default, a real goal, and a look that stands out from the pixel-art crowd.
+
+**Figma.**
+- Saved a version of the original design first, so everything can be undone.
+- Added a **"Fed Clicker" color variable collection** (19 variables, with code syntax like `var(--color-bg-ground)`) and **6 text styles** in Intel One Mono.
+- Built **components**: *Upgrade Card* (Affordable, Hover, Too expensive, Bought, Boost running, with Name, Price, Description and Icon properties), *Header* (Boost off/on), *Fed* (Idle/Pressed) and the two icons.
+- Rebuilt the screen from these components to match the code, plus a **"Card states"** review sheet.
+- Explored three palettes (Peach cocoa, Sage night, Lavender butter) and chose **Peach cocoa**: dark cocoa browns with peach, sage and soft-blue accents, the calmest next to other apps.
+
+**Code.**
+- Replaced the old gray overlays with the **same color tokens as the Figma variables** (`--color-bg-ground`, `--color-text-on-surface`, ...).
+- **Recolored Fed** (peach skin, sage outfit, clay shoes) and the icons, matching the Figma export.
+- **Card states:** buyable cards get a soft peach outline; too-expensive and owned cards use muted text and a dimmed icon; a running boost stays bright and pulses.
+- Contrast: all text passes WCAG AA (header 10.4:1, cards 8.6:1, muted text 5.3:1).
+
+**Next:** saving progress, on `feature/save-progress`.
+
+---
+
+## Step 6 — Designing the upgrade system and Fed's egg stages
+
+**Branch:** `docs/upgrade-system` → `develop` (design only, no code yet)
+
+**Fixing a misunderstanding.** The big number in the header is the **balance** (the coins). The number between the two lines in the upgrade panel is a **goal**, not the balance.
+
+**New system** (details in the [game design document](game-design-document.md)):
+- The upgrade panel is a list of **goals** (1,000 → 5,000 → 30,000 → 150,000 → 750,000 → 4,000,000), each measured on the **current balance**.
+- Each goal unlocks **3 one-time upgrades** priced below it, 18 in total, themed around keeping the egg cozy, home items, toys and snacks.
+- The **next goal is shown locked**, with "???" cards.
+- **Super Boost leaves the upgrades.** It will be a separate, repeatable purchase that gets more expensive each time.
+- **Fed's stages** use **lifetime clicks**, so spending never slows Fed down: egg → egg with legs → arms and a peeking face → ending (Hatched or Almost hatched, to be chosen).
+- Pacing was checked with a small simulation: first goal in about 5 minutes, ending in about 5–6 days at 4 hours a day.
+
+**Figma:**
+- 18 new upgrade icons plus a lock, as components bound to new `color/icon/*` variables.
+- A **Goal** component (Reached/Locked) and a **Locked** state for the Upgrade Card. The Header property is renamed to **Balance**.
+- An "All upgrades" sheet, a screen mockup and the full scrolling panel.
+- A **Fed stages** component set (Egg, Legs, Arms + face, Hatched, Almost hatched), refining the original drawing: a real egg shape, speckles, growing cracks, and the face peeking through the shell.
+
+**Next:** build the new system in code: goals, the 18 upgrades, per-second earnings and Fed's stages.
+
+---
+
+## Step 7 — Upgrade categories, mini widget and Fed's final form
+
+**Branch:** `docs/upgrade-categories` → `develop` (design only)
+
+**Decisions**
+- **Ending A (Hatched)** chosen. Fed's hatched body won't be a plain circle: three options drawn in Figma (**Bean**, **Bun**, **Mochi**).
+- Upgrades now have **categories**, each with a colored tag on its card:
+  - **Snacks:** +N per click; favorites come back stronger.
+  - **Home items:** once in the whole game; they stay in Fed's scene and **auto-click**, and get **level-ups** later.
+  - **Cozy boosts:** one use per card, timed, with an animation. They replace Super Boost.
+  - **Toys:** rare and random, they **multiply your clicks ×2–×5 forever**, but not home items.
+- Pacing re-simulated with the new mix: hatching in about 23 hours of play (around day 6–7 at 4 hours a day).
+
+**Figma**
+- **Tag** component (Snack, Home, Lv 2, Boost, Rare toy) on every Upgrade Card; long names now cut off with "…".
+- New icons: Cookie Jar and Tea Party. The "All upgrades" sheet and the mockups are rebuilt with the categories.
+- **Mini widget** (balance, Fed, boost timer, expand button) and a **clickable prototype**: a desktop with the widget always on top ↔ the full window with a new mini-mode button. Flow "Fed Clicker — mini widget".
+- **Header box ideas:** A · Fed's journey badge (recommended), B · Settings, C · Name tag.
+
+**Update: Fed's final look and the header**
+- **Body:** the Bean shape, covered in **soft fur** (a fluffy, tufted edge), with smooth little arms and legs and the original shoes.
+- **Ending (Hatched):** furry Fed wears the shell hat and shell pants.
+- **Endless mode (Free):** furry Fed without the shell, the base for clothes later.
+- **Fed stages** set: Egg → Legs → Arms + face → Hatched → Free.
+- **Header:** the profile square is now the **Journey badge** (Fed's stage in a progress ring). The pop-up is a **Journey card** component.
+- **Mini widget:** approved.
+
+**Update: Figma tidy-up and clothing samples**
+- **Stage 3:** fur tufts now poke out of the hole in the shell.
+- **Free Fed (endless mode):** the body now sits right on its shoes, like a furball with feet.
+- **Clothing samples:** a *Clothing* component set with slots (Hat, Neck, Body) and three sample outfits: beanie + scarf, sweater, beanie + sweater. Each piece is drawn on Fed's canvas so it stacks on top.
+- **Figma file reorganized:** the *Fed Clicker* page now has 4 sections (Components, Upgrades, Fed, Mini widget prototype). An *Archive* page holds the original v1 design and the earlier options. Nothing was deleted, and a version was saved before the tidy-up.
+
+**Update: softer Fed and the loading screen**
+- **Free Fed:** the tops of the legs are rounded and tucked under the fur, and every stage's socks have rounded tops, so there are no square corners left.
+- **Sweater:** the sleeves now run the full length of the arm, with a cream cuff at the paw.
+- **Loading screen:** an egg icon fills with warm peach liquid (wavy top, bubbles), showing the percentage, a cozy message and a progress bar, then fades into the game. It's an animated prototype in Figma (flow "Fed Clicker — loading").
