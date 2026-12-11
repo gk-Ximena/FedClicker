@@ -1,6 +1,9 @@
-import fedUrl from "../assets/fed.svg";
+import { STAGES } from "../game/stages";
 
-/** Fed, exported from the Figma file (frame "Pet"). */
-export function Fed() {
-  return <img className="fed" src={fedUrl} width={201} height={259} alt="" draggable={false} />;
+/** Fed, drawn for each stage in Figma (all on the same 201 × 259 canvas). */
+export function Fed({ stage }: { stage: number }) {
+  // `key` restarts the grow animation whenever the stage changes.
+  return (
+    <img key={stage} className="fed fed--grow" src={STAGES[stage].image} width={201} height={259} alt="" draggable={false} />
+  );
 }

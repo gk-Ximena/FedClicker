@@ -205,3 +205,42 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 **Tested** in a browser with a fake clock and controlled random rolls: 31 checks, including goal unlocks at the exact balance, each category's effect and price, home items paying while idle, a boost running out, a toy appearing and doubling clicks, the "no toy drought" rule, level-ups needing their item, and the window never scrolling.
 
 **Next:** Fed's stages and the Journey badge, on `feature/fed-stages`.
+
+---
+
+## Step 9 — Fed's stages and the Journey badge
+
+**Branch:** `feature/fed-stages` → `develop`
+
+**What changed**
+- **Fed grows with lifetime clicks** (they never go down, so buying upgrades never slows Fed):
+
+| Stage | Lifetime clicks | Message |
+|---|---|---|
+| 1 · Egg | Start | — |
+| 2 · Egg + legs | 40,000 | "Fed grew little legs!" |
+| 3 · Arms + face | 3,000,000 | "Fed is peeking out of the shell!" |
+| 4 · Hatched (ending) | 60,000,000 | "Fed hatched!" |
+| 5 · Free (endless) | 100,000,000 *(placeholder until the ending screen)* | "Fed shook off the shell!" |
+
+- When Fed reaches a new stage, Fed **grows with a little pop**, and a message shows for a few seconds.
+- The 5 drawings are **exported from Figma** (`src/assets/fed/`), all on the same 201 × 259 canvas. The old `fed.svg` is gone.
+- **Journey badge** (header, left): Fed's current stage inside a **ring that fills toward the next stage**.
+- **Journey card** (tap the badge):
+  - Fed's **name**: tap to rename, up to 16 characters, and it goes back to "Fed" if left empty.
+  - The stage, lifetime clicks, a progress bar and the next stage.
+  - **Settings** and **Mini mode** buttons, disabled for now with a "Coming soon" tooltip.
+  - It closes with Escape, by clicking outside or by tapping the badge again, and focus goes back to the badge.
+
+**Code**
+- `src/game/stages.ts`: the stage list and `journey(lifetime)` (current stage, next stage, progress 0–1).
+- `gameState.ts`: `name` plus a `rename` action. It's ready to be saved in step 3.
+- New components: `JourneyBadge`, `JourneyCard`. `Fed` and `Stage` now take the current stage.
+
+**Tested**
+- 12 logic checks (exact stage thresholds, ring math, renaming, spending never lowering lifetime) and 24 browser checks (ring at 50%, legs at 40,000, the message appearing and clearing, the card's content, rename with Enter, Escape cancelling an edit, closing by Escape, outside click or badge, focus returning to the badge).
+- All 31 economy checks from step 8 still pass. The tests caught two bugs, now fixed:
+  - After renaming with Enter, the same key press reopened the name field.
+  - After a rename, Escape stopped closing the card.
+
+**Next:** saving progress and the loading screen, on `feature/save-progress`.

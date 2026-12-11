@@ -10,6 +10,7 @@ import { GOALS, TOYS, TOY_CHANCE, toyUpgrade, type HomeItemId, type Upgrade } fr
  * - boosts:    cozy boosts running right now.
  * - toyAt:     which rare toy appeared in which goal (decided when the goal unlocks).
  * - lastTick:  last time home items were paid (ms).
+ * - name:      what the player calls Fed (Journey card).
  */
 export type GameState = {
   balance: number;
@@ -19,17 +20,22 @@ export type GameState = {
   boosts: { id: string; endsAt: number }[];
   toyAt: Record<number, string>;
   lastTick: number;
+  name: string;
 };
 
 export function newGame(now: number): GameState {
-  return { balance: 0, lifetime: 0, goals: 0, owned: [], boosts: [], toyAt: {}, lastTick: now };
+  return { balance: 0, lifetime: 0, goals: 0, owned: [], boosts: [], toyAt: {}, lastTick: now, name: DEFAULT_NAME };
 }
 
 /**
  * Actions carry the current time and a random number, so the reducer stays pure
  * (same input → same output), which makes it easy to test.
  */
+export const DEFAULT_NAME = "Fed";
+export const MAX_NAME_LENGTH = 16;
+
 export type GameAction =
+  | { type: "rename"; name: string }
   | { type: "tap"; now: number; rand: number }
   | { type: "tick"; now: number; rand: number }
   | { type: "buy"; id: string; now: number };
@@ -164,6 +170,11 @@ function earn(state: GameState, amount: number, rand: number): GameState {
 
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
+    case "rename": {
+      const name = action.name.trim().slice(0, MAX_NAME_LENGTH);
+      return { ...state, name: name || DEFAULT_NAME };
+    }
+
     case "tap":
       return earn(state, tapValue(state, action.now), action.rand);
 

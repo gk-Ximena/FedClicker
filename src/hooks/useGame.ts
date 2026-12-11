@@ -35,5 +35,7 @@ export function useGame() {
     dispatch({ type: "buy", id, now: t });
   }, []);
 
-  return { state, now, tap, buy };
+  const rename = useCallback((name: string) => dispatch({ type: "rename", name }), []);
+
+  return { state, now, tap, buy, rename };
 }
