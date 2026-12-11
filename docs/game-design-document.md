@@ -13,7 +13,7 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 | **Price** | Free / pay what you want |
 | **Languages** | English and Spanish |
 | **Save system** | Local, on the player's computer |
-| **Status** | Playable build: tapping, two upgrades, boost |
+| **Status** | Playable build: tapping, two upgrades, boost. New upgrade system and egg stages designed in Figma |
 | **Expected release** | *To be set* |
 
 ---
@@ -41,27 +41,68 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 
 ## Narrative
 
-- Fed is a calm, gentle little friend. You look after it, and in return it grows through a few stages until it reaches its final form: that's the ending.
-- Along the way, Fed's little scene fills up (plants, lights, furniture), and new upgrades and cosmetics unlock.
-- After the ending, the player can keep playing: collect the remaining cosmetics, keep growing the numbers, or simply keep Fed company.
+- Fed arrives as an **egg**: the game starts with the egg appearing in its little window. As you care for it, tiny cracks spread across the shell, a sign that someone is about to hatch.
+- Fed grows through **stages**: egg → egg with legs → egg with arms and a face peeking through the shell → the ending.
+- **Two endings are drawn in Figma; to be chosen:** *Hatched* (Fed breaks out, wearing the top of the shell as a hat and the bottom as pants) or *Almost hatched* (a big crack shows Fed's whole face).
+- Along the way, Fed's little scene fills up (plants, lights, furniture), and new upgrades and cosmetics unlock. After the ending, you can keep playing.
 
 ---
 
 ## Core Mechanics
 
 - **Tap:** each tap on Fed adds clicks. A floating "+N" drifts up and fades, and Fed squashes gently.
-- **Idle:** auto-click upgrades earn clicks on their own, **only while the game is open** (also when minimized or in mini mode). Nothing is earned while the game is closed.
-- **Balance:** clicks are also the currency for upgrades. The total never goes down.
-- **Upgrades:** themed around caring for Fed, with the effect written underneath (e.g. "Warm tea — +5 per click"). Current upgrades (to be renamed to the theme):
+- **Idle:** "per second" upgrades earn clicks on their own, **only while the game is open** (also when minimized or in mini mode).
+- **Balance (the coins):** the **big number in the header**. Every click adds to it, and buying an upgrade spends it.
+- **Lifetime clicks:** every click ever earned. It never goes down, and it decides **Fed's stage**.
 
-| Upgrade | Cost | Effect |
+### Goals and upgrades
+
+- The upgrade panel is a list of **goals**: the number between the two lines (e.g. **1,000**). A goal unlocks when your **current balance** reaches it.
+- Each goal unlocks **3 upgrades**, priced **below** the goal, so you can buy one right away.
+- **Upgrades are one-time.** Buying one lowers the balance (e.g. 1,000 → 500). The next goal (e.g. 5,000) is measured from the current balance, so you need 4,500 more. It feels easier, because each click is now worth more.
+- **The next goal is shown locked:** dim lines, a lock and a muted number, with its 3 upgrades as "???" cards ("Reach 5,000 to unlock"). When the balance reaches the goal, it unlocks, ideally with a small animation.
+- **Card states:** Locked (???), Too expensive, Affordable (soft peach outline), Hover, Bought ("Owned").
+
+| Goal (balance) | Theme | Upgrade | Price | Effect |
+|---|---|---|---|---|
+| 1,000 | First warmth | Soft Nest | 300 | +1 per click |
+| | | Warm Blanket | 500 | +0.5 per second |
+| | | Lullaby | 800 | +2 per click |
+| 5,000 | Cozy corner | Sunny Window | 2,000 | +2 per second |
+| | | Heat Lamp | 3,000 | +4 per click |
+| | | Little Plant | 4,000 | +3 per second |
+| 30,000 | Playtime | Rubber Ball | 10,000 | +10 per click |
+| | | Music Box | 18,000 | +10 per second |
+| | | Cozy Rug | 25,000 | Per second ×1.25 |
+| 150,000 | Snack time | Warm Tea | 50,000 | +30 per click |
+| | | Cookie | 90,000 | +40 per second |
+| | | Reading Lamp | 120,000 | Per second ×1.25 |
+| 750,000 | Little treats | Berry Bowl | 250,000 | +100 per click |
+| | | Rattle | 450,000 | +150 per second |
+| | | Bookshelf | 600,000 | Per second ×1.25 |
+| 4,000,000 | Almost ready | Honey Toast | 1,000,000 | +300 per click |
+| | | Star Mobile | 1,800,000 | +400 per second |
+| | | Window Seat | 2,500,000 | Per second ×1.25 |
+
+*First proposal; numbers will be tuned. Each upgrade has its own icon in Figma.*
+
+### Fed's stages (lifetime clicks)
+
+| Stage | Lifetime clicks | Look |
 |---|---|---|
-| More clicks | 2,500 | +5 per click, one-time |
-| Super Boost | 5,000 | ×10 per click for 30 seconds, can be bought again |
-| Auto-click | *TBD* | Earns clicks by itself — *to be designed* |
+| 1 · Egg | Start | Speckled eggshell, one small crack |
+| 2 · Egg + legs | 30,000 | Legs and shoes poke out; more cracks |
+| 3 · Arms + face | 2,000,000 | Little arms; Fed's eyes and smile peek through a hole in the shell |
+| Ending | 50,000,000 | Hatched, or Almost hatched (to be chosen) |
 
-- **Leveling Fed:** at set milestones Fed reaches a new stage. Each level can give: a new look for Fed, new upgrades, cosmetics (hats, outfits, decorations) and new things in the scene.
-- **Pacing:** the ending should take about **a week** of idle play with occasional taps. Prices will be tuned to fit (2,500 taps for the first upgrade is too slow for this pace).
+### Pacing (simulated)
+
+With about 10 minutes of active tapping at the start and then occasional taps: the first goal comes in about **5 minutes**, legs on **day 1–2**, arms and face around **day 3**, and the ending around **day 5–6** at 4 hours a day. The quiet stretch near the end is where the Boost shop and cosmetics will fit.
+
+### Boosts (separate from upgrades, later)
+
+- **Super Boost** (×10 per click for 30 seconds) is **not an upgrade**. It moves to its own place in the game (a small shop or button, to be designed).
+- It can be bought **again and again**, and **gets more expensive each time**.
 
 ---
 
@@ -86,7 +127,7 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 - **A little scene** behind Fed (window, plant, rug...) that grows as Fed levels up.
 - **Soft texture:** subtle grain so flat colors feel warmer.
 - **Idle animations:** Fed blinks and breathes slowly while you're not tapping.
-- **Fed** is open to a redesign to fit the new palette and its calm, gentle personality.
+- **Fed** starts as an egg (cream speckled shell, cracks, peach skin peeking out) and keeps the legs and shoes from the original drawing. Stages are a component set in Figma ("Fed stages").
 - **Font:** Intel One Mono (Medium, SemiBold, Bold).
 - **Figma:** UI built as components with variants and color variables, so the palette can change in one place.
 
@@ -94,10 +135,10 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 
 | Area | Details |
 |---|---|
-| Header (63 px) | Profile, total clicks, boost label while a boost runs ("Boost x10 · 27s"), close button |
+| Header (63 px) | Profile, **balance** (coins), boost label while a boost runs ("Boost x10 · 27s"), close button |
 | Stage (to 348 px) | Fed standing on the panel edge, floating "+N" on each tap |
-| Upgrade panel | "UPGRADES", balance between two lines, scrolling cards (351 × 59 px, 10 px radius) |
-| Card states | Affordable, too expensive, bought ("Owned"), boost running (seconds left) |
+| Upgrade panel | "UPGRADES", then each **goal** between two lines with its upgrade cards (351 × 59 px, 10 px radius); the next goal is locked |
+| Card states | Locked (???), too expensive, affordable, hover, bought ("Owned") |
 
 ### Accessibility
 
@@ -156,7 +197,8 @@ See [market research](market-research.md) for details and lessons.
 | Figma components, card states, new palette | Done |
 | Market research | Done |
 | Save progress | To do |
-| Auto-click and Fed leveling | To do |
+| Upgrade system (goals, 18 upgrades, icons) and Fed egg stages — Figma | Done (proposal) |
+| Code: goals, new upgrades, auto-click, Fed stages | To do |
 | Themed upgrades, cosmetics, scene | To do |
 | Mini mode | To do |
 | Sounds and music | To do |

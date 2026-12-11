@@ -113,3 +113,27 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - Contrast: all text passes WCAG AA (header 10.4:1, cards 8.6:1, muted text 5.3:1).
 
 **Next:** saving progress, on `feature/save-progress`.
+
+---
+
+## Step 6 — Designing the upgrade system and Fed's egg stages
+
+**Branch:** `docs/upgrade-system` → `develop` (design only, no code yet)
+
+**Fixing a misunderstanding.** The big number in the header is the **balance** (the coins). The number between the two lines in the upgrade panel is a **goal**, not the balance.
+
+**New system** (details in the [game design document](game-design-document.md)):
+- The upgrade panel is a list of **goals** (1,000 → 5,000 → 30,000 → 150,000 → 750,000 → 4,000,000), each measured on the **current balance**.
+- Each goal unlocks **3 one-time upgrades** priced below it, 18 in total, themed around keeping the egg cozy, home items, toys and snacks.
+- The **next goal is shown locked**, with "???" cards.
+- **Super Boost leaves the upgrades.** It will be a separate, repeatable purchase that gets more expensive each time.
+- **Fed's stages** use **lifetime clicks**, so spending never slows Fed down: egg → egg with legs → arms and a peeking face → ending (Hatched or Almost hatched, to be chosen).
+- Pacing was checked with a small simulation: first goal in about 5 minutes, ending in about 5–6 days at 4 hours a day.
+
+**Figma:**
+- 18 new upgrade icons plus a lock, as components bound to new `color/icon/*` variables.
+- A **Goal** component (Reached/Locked) and a **Locked** state for the Upgrade Card. The Header property is renamed to **Balance**.
+- An "All upgrades" sheet, a screen mockup and the full scrolling panel.
+- A **Fed stages** component set (Egg, Legs, Arms + face, Hatched, Almost hatched), refining the original drawing: a real egg shape, speckles, growing cracks, and the face peeking through the shell.
+
+**Next:** build the new system in code: goals, the 18 upgrades, per-second earnings and Fed's stages.
