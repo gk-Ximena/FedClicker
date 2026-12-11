@@ -124,6 +124,11 @@ With about 10 minutes of active tapping at the start and then occasional taps: t
 - **Normal mode:** the 398 × 572 game window (header, Fed's scene, upgrade panel). No system title bar: drag by the header. Next to the X, a **mini mode** button.
 - **Mini mode (widget, approved):** a small window (150 × 196) that **stays on top of other apps**. It shows the **balance**, **Fed** (tap to earn) and, while a boost runs, a **tiny boost timer**. An expand button opens the full window. *Clickable prototype in Figma: flow "Fed Clicker — mini widget".*
 
+## Loading screen
+
+- While the game starts, an **egg icon fills up with warm peach liquid** (a wavy surface with little bubbles). Below it: the percentage, a cozy message ("Warming up the nest…", "Fluffing the blankets…", "Fed is waking up…", "Ready!") and a thin progress bar.
+- A small crack appears near the end, and at 100% the screen fades into the game. *Animated prototype in Figma: flow "Fed Clicker — loading".*
+
 ## Header box (left of the balance)
 
 There's no account system: everything is saved on the computer. **Chosen: Fed's journey.** It's now part of the Header component in Figma (Journey badge + Journey card). The other ideas, kept for reference:
@@ -221,6 +226,7 @@ See [market research](market-research.md) for details and lessons.
 | Upgrade system (goals, categories, icons) and Fed egg stages — Figma | Done (proposal) |
 | Mini widget prototype, header box ideas — Figma | Done (proposal) |
 | Furry Bean Fed, Journey badge in the header — Figma | Done |
+| Clothing samples, loading screen, Figma tidy-up | Done |
 | Code: goals, new upgrades, auto-click, Fed stages | To do |
 | Themed upgrades, cosmetics, scene | To do |
 | Mini mode | To do |

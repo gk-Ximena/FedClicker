@@ -172,3 +172,8 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - **Free Fed (endless mode):** the body now sits right on its shoes, like a furball with feet.
 - **Clothing samples:** a *Clothing* component set with slots (Hat, Neck, Body) and three sample outfits: beanie + scarf, sweater, beanie + sweater. Each piece is drawn on Fed's canvas so it stacks on top.
 - **Figma file reorganized:** the *Fed Clicker* page now has 4 sections (Components, Upgrades, Fed, Mini widget prototype). An *Archive* page holds the original v1 design and the earlier options. Nothing was deleted, and a version was saved before the tidy-up.
+
+**Update: softer Fed and the loading screen**
+- **Free Fed:** the tops of the legs are rounded and tucked under the fur, and every stage's socks have rounded tops, so there are no square corners left.
+- **Sweater:** the sleeves now run the full length of the arm, with a cream cuff at the paw.
+- **Loading screen:** an egg icon fills with warm peach liquid (wavy top, bubbles), showing the percentage, a cozy message and a progress bar, then fades into the game. It's an animated prototype in Figma (flow "Fed Clicker — loading").
