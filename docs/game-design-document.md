@@ -43,7 +43,8 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 
 - Fed arrives as an **egg**: the game starts with the egg appearing in its little window. As you care for it, tiny cracks spread across the shell, a sign that someone is about to hatch.
 - Fed grows through **stages**: egg → egg with legs → egg with arms and a face peeking through the shell → the ending.
-- **Two endings are drawn in Figma; to be chosen:** *Hatched* (Fed breaks out, wearing the top of the shell as a hat and the bottom as pants) or *Almost hatched* (a big crack shows Fed's whole face).
+- **Ending: Hatched** (chosen). Fed breaks out, wearing the top of the shell as a hat and the bottom like pants. Fed's body is a **Bean shape covered in soft fur** (a little ball of fur with a fluffy edge), with smooth little arms and legs and the original shoes.
+- **Endless mode:** after the ending, Fed loses the shell (**Free** look: a furball sitting right on its shoes). This is the base for a **clothing system** (to be designed). Clothes come in **slots** (Hat, Neck, Body; one item per slot, mixable), each drawn on Fed's canvas so it stacks on top. Samples in Figma: Beanie, Scarf, Sweater.
 - Along the way, Fed's little scene fills up (plants, lights, furniture), and new upgrades and cosmetics unlock. After the ending, you can keep playing.
 
 ---
@@ -58,58 +59,83 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 ### Goals and upgrades
 
 - The upgrade panel is a list of **goals**: the number between the two lines (e.g. **1,000**). A goal unlocks when your **current balance** reaches it.
-- Each goal unlocks **3 upgrades**, priced **below** the goal, so you can buy one right away.
-- **Upgrades are one-time.** Buying one lowers the balance (e.g. 1,000 → 500). The next goal (e.g. 5,000) is measured from the current balance, so you need 4,500 more. It feels easier, because each click is now worth more.
-- **The next goal is shown locked:** dim lines, a lock and a muted number, with its 3 upgrades as "???" cards ("Reach 5,000 to unlock"). When the balance reaches the goal, it unlocks, ideally with a small animation.
-- **Card states:** Locked (???), Too expensive, Affordable (soft peach outline), Hover, Bought ("Owned").
+- Each goal unlocks **3–5 upgrades**, priced **below** the goal.
+- Buying spends the balance (e.g. 1,000 → 400). The next goal is measured from the current balance. It feels easier, because you earn faster now.
+- **The next goal is shown locked:** dim lines, a lock, and "???" cards ("Reach 4,000 to unlock"). It unlocks with a small animation.
+- **Card states:** Locked (???), Too expensive, Affordable (soft peach outline), Hover, Bought ("Owned"), Boost running (seconds left).
+- **Every card has a category tag.**
 
-| Goal (balance) | Theme | Upgrade | Price | Effect |
+| Category | Tag | Appears | What it does |
+|---|---|---|---|
+| **Snack** | Snack (butter) | Regular. Favorites **return stronger** in later goals (Cookie → Cookie Jar), plus new snacks. Never twice in the same goal. | **+N per click.** One-time each. A short eating animation; nothing stays in the scene. |
+| **Home item** | Home (sage) | **Once in the whole game.** | **Stays in Fed's scene** and works as an **auto-clicker** (e.g. 1 click every 20 s). Each auto-click is worth your click value (snacks count, toys don't). |
+| **Home level-up** | Lv 2 (sage outline) | Later goals | Makes a home item you own click faster (e.g. Sunny Window: every 20 s → every 10 s). |
+| **Cozy boost** | Boost (blue) | Goals; **one use per card** | A **timed boost with its own animation** (e.g. Warm Blanket: clicks ×2 for 1 min). Replaces the old Super Boost. |
+| **Toy** | Rare toy (rose) | **Rare and random**, can appear in any goal | **Multiplies your clicks ×2 to ×5 forever.** Doesn't affect home items. |
+
+**Proposed upgrades** (first draft, numbers will be tuned; toys are placed where the simulation put them, but in the game they appear randomly):
+
+| Goal | Upgrade | Category | Price | Effect |
 |---|---|---|---|---|
-| 1,000 | First warmth | Soft Nest | 300 | +1 per click |
-| | | Warm Blanket | 500 | +0.5 per second |
-| | | Lullaby | 800 | +2 per click |
-| 5,000 | Cozy corner | Sunny Window | 2,000 | +2 per second |
-| | | Heat Lamp | 3,000 | +4 per click |
-| | | Little Plant | 4,000 | +3 per second |
-| 30,000 | Playtime | Rubber Ball | 10,000 | +10 per click |
-| | | Music Box | 18,000 | +10 per second |
-| | | Cozy Rug | 25,000 | Per second ×1.25 |
-| 150,000 | Snack time | Warm Tea | 50,000 | +30 per click |
-| | | Cookie | 90,000 | +40 per second |
-| | | Reading Lamp | 120,000 | Per second ×1.25 |
-| 750,000 | Little treats | Berry Bowl | 250,000 | +100 per click |
-| | | Rattle | 450,000 | +150 per second |
-| | | Bookshelf | 600,000 | Per second ×1.25 |
-| 4,000,000 | Almost ready | Honey Toast | 1,000,000 | +300 per click |
-| | | Star Mobile | 1,800,000 | +400 per second |
-| | | Window Seat | 2,500,000 | Per second ×1.25 |
+| 1,000 | Cookie | Snack | 250 | +1 per click |
+| | Sunny Window | Home | 600 | 1 click every 20 s |
+| | Warm Blanket | Boost | 400 | Clicks ×2 for 1 min |
+| 4,000 | Warm Tea | Snack | 1,200 | +3 per click |
+| | Little Plant | Home | 2,500 | 1 click every 15 s |
+| | Rattle | Rare toy | 3,500 | Your clicks ×2 forever |
+| 25,000 | Cookie Jar | Snack | 8,000 | +8 per click |
+| | Cozy Rug | Home | 15,000 | 1 click every 6 s |
+| | Sunny Window | Lv 2 | 12,000 | Now every 10 s |
+| | Lullaby | Boost | 5,000 | Home items ×2 for 2 min |
+| 100,000 | Berry Bowl | Snack | 30,000 | +20 per click |
+| | Reading Lamp | Home | 60,000 | 1 click every 3 s |
+| | Little Plant | Lv 2 | 45,000 | Now every 6 s |
+| | Music Box | Rare toy | 80,000 | Your clicks ×3 forever |
+| 400,000 | Honey Toast | Snack | 120,000 | +50 per click |
+| | Bookshelf | Home | 250,000 | 1 click every second |
+| | Cozy Rug | Lv 2 | 180,000 | Now every 2 s |
+| | Heat Lamp | Boost | 60,000 | Clicks ×3 for 90 s |
+| 1,500,000 | Tea Party | Snack | 450,000 | +120 per click |
+| | Window Seat | Home | 900,000 | 2 clicks every second |
+| | Bookshelf | Lv 2 | 700,000 | Now 2 every second |
+| | Star Mobile | Rare toy | 1,200,000 | Your clicks ×5 forever |
+| | Soft Nest | Boost | 200,000 | Home items ×3 for 3 min |
 
-*First proposal; numbers will be tuned. Each upgrade has its own icon in Figma.*
+*Extra toy not placed yet: Rubber Ball (×2). Each upgrade has its own icon in Figma.*
 
 ### Fed's stages (lifetime clicks)
 
 | Stage | Lifetime clicks | Look |
 |---|---|---|
 | 1 · Egg | Start | Speckled eggshell, one small crack |
-| 2 · Egg + legs | 30,000 | Legs and shoes poke out; more cracks |
-| 3 · Arms + face | 2,000,000 | Little arms; Fed's eyes and smile peek through a hole in the shell |
-| Ending | 50,000,000 | Hatched, or Almost hatched (to be chosen) |
+| 2 · Egg + legs | 40,000 | Legs and shoes poke out; more cracks |
+| 3 · Arms + face | 3,000,000 | Little arms; Fed's eyes, smile and a few fur tufts peek through a hole in the shell |
+| 4 · Hatched (ending) | 60,000,000 | Furry Bean Fed with the shell hat and shell pants |
+| 5 · Free (endless) | After the ending | Furry Bean Fed without the shell; base for clothes later |
 
 ### Pacing (simulated)
 
-With about 10 minutes of active tapping at the start and then occasional taps: the first goal comes in about **5 minutes**, legs on **day 1–2**, arms and face around **day 3**, and the ending around **day 5–6** at 4 hours a day. The quiet stretch near the end is where the Boost shop and cosmetics will fit.
-
-### Boosts (separate from upgrades, later)
-
-- **Super Boost** (×10 per click for 30 seconds) is **not an upgrade**. It moves to its own place in the game (a small shop or button, to be designed).
-- It can be bought **again and again**, and **gets more expensive each time**.
+With about 10 minutes of active tapping at the start and then occasional taps: the first goal comes in about **5 minutes**, legs on **day 2–3**, arms and face around **day 4–5**, and the hatching around **day 6–7** at 4 hours a day (about 23 hours of play in total).
 
 ---
 
 ## Window and Modes
 
-- **Normal mode:** the 398 × 572 game window (header, Fed's scene, upgrade panel). No system title bar: drag by the header, close with the X.
-- **Mini mode:** a tiny window with just Fed and the count, which the player can pin on top of other apps.
+- **Normal mode:** the 398 × 572 game window (header, Fed's scene, upgrade panel). No system title bar: drag by the header. Next to the X, a **mini mode** button.
+- **Mini mode (widget, approved):** a small window (150 × 196) that **stays on top of other apps**. It shows the **balance**, **Fed** (tap to earn) and, while a boost runs, a **tiny boost timer**. An expand button opens the full window. *Clickable prototype in Figma: flow "Fed Clicker — mini widget".*
+
+## Loading screen
+
+- While the game starts, an **egg icon fills up with warm peach liquid** (a wavy surface with little bubbles). Below it: the percentage, a cozy message ("Warming up the nest…", "Fluffing the blankets…", "Fed is waking up…", "Ready!") and a thin progress bar.
+- A small crack appears near the end, and at 100% the screen fades into the game. *Animated prototype in Figma: flow "Fed Clicker — loading".*
+
+## Header box (left of the balance)
+
+There's no account system: everything is saved on the computer. **Chosen: Fed's journey.** It's now part of the Header component in Figma (Journey badge + Journey card). The other ideas, kept for reference:
+
+- **A · Fed's journey (chosen):** a round badge with Fed's current stage and a ring that fills toward the next stage. Tapping it opens Fed's journey: a name you can change, the stage, lifetime clicks, progress, and shortcuts to Settings and Mini mode.
+- **B · Settings button:** a gear for sound, music, language, mini mode and "always on top".
+- **C · Name tag:** shows the name the player gives Fed.
 
 ---
 
@@ -193,11 +219,14 @@ See [market research](market-research.md) for details and lessons.
 | Project setup, Tauri + React | Done |
 | Fed, click counter, layout | Done |
 | Match the Figma design | Done |
-| Upgrades: More clicks, Super Boost | Done (in review) |
+| First upgrades in code: More clicks, Super Boost (to be replaced) | Done |
 | Figma components, card states, new palette | Done |
 | Market research | Done |
 | Save progress | To do |
-| Upgrade system (goals, 18 upgrades, icons) and Fed egg stages — Figma | Done (proposal) |
+| Upgrade system (goals, categories, icons) and Fed egg stages — Figma | Done (proposal) |
+| Mini widget prototype, header box ideas — Figma | Done (proposal) |
+| Furry Bean Fed, Journey badge in the header — Figma | Done |
+| Clothing samples, loading screen, Figma tidy-up | Done |
 | Code: goals, new upgrades, auto-click, Fed stages | To do |
 | Themed upgrades, cosmetics, scene | To do |
 | Mini mode | To do |
