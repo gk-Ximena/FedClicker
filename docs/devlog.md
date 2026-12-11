@@ -177,3 +177,31 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - **Free Fed:** the tops of the legs are rounded and tucked under the fur, and every stage's socks have rounded tops, so there are no square corners left.
 - **Sweater:** the sleeves now run the full length of the arm, with a cream cuff at the paw.
 - **Loading screen:** an egg icon fills with warm peach liquid (wavy top, bubbles), showing the percentage, a cozy message and a progress bar, then fades into the game. It's an animated prototype in Figma (flow "Fed Clicker — loading").
+
+---
+
+## Step 8 — The new economy
+
+**Branch:** `feature/economy` → `develop`
+
+**What changed**
+- The **header shows the balance** (the coins you spend), not the total.
+- The upgrade panel is a list of **goals** (1,000 → 4,000 → 25,000 → 100,000 → 400,000 → 1,500,000). A goal unlocks when your **current balance** reaches it, with a gentle fade-in, and the panel scrolls to it. The **next goal** shows locked "???" cards ("Reach 4,000 to unlock").
+- **Upgrade categories**, each with its own tag:
+  - **Snack:** +N per click.
+  - **Home:** an auto-clicker that clicks every few seconds while the game is open. Each of its clicks is worth your click value.
+  - **Lv 2:** makes a home item faster. It shows "Needs … first" until you own the item.
+  - **Boost:** one use, timed. Clicks ×2 / ×3, or home items ×2 / ×3. The header shows "Warm Blanket x2 · 42s", and afterwards the card says "Used".
+  - **Rare toy:** multiplies your own clicks forever (×2–×5), but not home items. Toys appear **randomly** when a goal unlocks: a 40% chance from the 2nd goal on, and never more than 2 goals in a row without one.
+- **Removed** More clicks and Super Boost.
+- **Icons** exported from Figma into `src/assets/icons/`.
+
+**Code**
+- `src/game/upgrades.ts`: all goals, upgrades, toys, and the text under each card.
+- `src/game/gameState.ts`: the rules, as a pure reducer (`tap`, `tick`, `buy`). Actions carry the time and a random number, so the same input always gives the same result, which makes it easy to test.
+- `src/hooks/useGame.ts`: ticks 4 times a second to pay home items and update timers. If the window was throttled or the PC slept, it pays at most 2 minutes.
+- New components: `GoalDivider`, `Tag`, `LockedCard`.
+
+**Tested** in a browser with a fake clock and controlled random rolls: 31 checks, including goal unlocks at the exact balance, each category's effect and price, home items paying while idle, a boost running out, a toy appearing and doubling clicks, the "no toy drought" rule, level-ups needing their item, and the window never scrolling.
+
+**Next:** Fed's stages and the Journey badge, on `feature/fed-stages`.
