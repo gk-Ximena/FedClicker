@@ -88,3 +88,28 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - Tested the whole flow in a browser: buying at exactly 2,500, +6 per tap after, +60 during a boost, the countdown, the boost ending at 30 s, and disabled cards ignoring clicks.
 
 **Next:** saving progress on your computer, on `feature/save-progress`.
+
+---
+
+## Step 5 — Figma components, new vision and the Peach cocoa palette
+
+**Branch:** `feature/peach-cocoa` → `develop`
+
+**Planning.** Answered a round of design questions and updated the [game design document](game-design-document.md). Fed Clicker is now a **calm, mostly idle desktop companion**: warm pastels on a dark background, a little scene, soft texture, idle animations, a calm and gentle Fed, upgrades themed around caring for Fed, a mini mode, sounds and lofi music, English and Spanish, Windows, free / pay what you want, and about a week to the ending.
+
+**Research.** Wrote [market research](market-research.md) on desktop companion and cozy idle games (Rusty's Retirement, Bongo Cat, Tiny Pasture, Spirit City, Cast n Chill...). Key lessons: a clear hook, a first-class mini mode, calm audio by default, a real goal, and a look that stands out from the pixel-art crowd.
+
+**Figma.**
+- Saved a version of the original design first, so everything can be undone.
+- Added a **"Fed Clicker" color variable collection** (19 variables, with code syntax like `var(--color-bg-ground)`) and **6 text styles** in Intel One Mono.
+- Built **components**: *Upgrade Card* (Affordable, Hover, Too expensive, Bought, Boost running, with Name, Price, Description and Icon properties), *Header* (Boost off/on), *Fed* (Idle/Pressed) and the two icons.
+- Rebuilt the screen from these components to match the code, plus a **"Card states"** review sheet.
+- Explored three palettes (Peach cocoa, Sage night, Lavender butter) and chose **Peach cocoa**: dark cocoa browns with peach, sage and soft-blue accents, the calmest next to other apps.
+
+**Code.**
+- Replaced the old gray overlays with the **same color tokens as the Figma variables** (`--color-bg-ground`, `--color-text-on-surface`, ...).
+- **Recolored Fed** (peach skin, sage outfit, clay shoes) and the icons, matching the Figma export.
+- **Card states:** buyable cards get a soft peach outline; too-expensive and owned cards use muted text and a dimmed icon; a running boost stays bright and pulses.
+- Contrast: all text passes WCAG AA (header 10.4:1, cards 8.6:1, muted text 5.3:1).
+
+**Next:** saving progress, on `feature/save-progress`.
