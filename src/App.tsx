@@ -3,11 +3,13 @@ import { Header } from "./components/Header";
 import { JourneyBadge } from "./components/JourneyBadge";
 import { JourneyCard } from "./components/JourneyCard";
 import { LoadingScreen } from "./components/LoadingScreen";
+import { MiniWidget } from "./components/MiniWidget";
 import { Stage } from "./components/Stage";
 import { UpgradePanel } from "./components/UpgradePanel";
 import { boostSecondsLeft, upgradesOfGoal } from "./game/gameState";
 import { journey } from "./game/stages";
 import { useGame } from "./hooks/useGame";
+import { setMiniMode } from "./platform/window";
 import "./App.css";
 
 function App() {
@@ -26,14 +28,39 @@ function App() {
     badgeRef.current?.focus();
   }, []);
 
-  // Header label for the first boost that is running, e.g. "Warm Blanket x2 · 42s".
+  // The first boost that is running, e.g. "Warm Blanket x2 · 42s" (header) / "x2 · 42s" (mini).
   const running = state.boosts.find((b) => b.endsAt > now);
   let boostLabel: string | undefined;
+  let miniBoost: { icon: string; text: string } | undefined;
   if (running) {
     for (let i = 0; i < state.goals && !boostLabel; i++) {
       const u = upgradesOfGoal(state, i).find((x) => x.id === running.id);
-      if (u?.effect.kind === "boost") boostLabel = `${u.name} x${u.effect.multiplier} · ${boostSecondsLeft(state, u.id, now)}s`;
+      if (u?.effect.kind === "boost") {
+        const short = `x${u.effect.multiplier} · ${boostSecondsLeft(state, u.id, now)}s`;
+        boostLabel = `${u.name} ${short}`;
+        miniBoost = { icon: u.icon, text: short };
+      }
     }
+  }
+
+  // Mini mode: a small widget that stays on top of other apps.
+  const [mini, setMini] = useState(false);
+  const enterMini = useCallback(() => {
+    setJourneyOpen(false);
+    setMini(true);
+    setMiniMode(true);
+  }, []);
+  const exitMini = useCallback(() => {
+    setMini(false);
+    setMiniMode(false);
+  }, []);
+
+  if (mini) {
+    return (
+      <main className="game game--mini">
+        <MiniWidget balance={state.balance} stage={stage} boost={miniBoost} onTap={tap} onExpand={exitMini} />
+      </main>
+    );
   }
 
   return (
@@ -42,6 +69,7 @@ function App() {
         balance={state.balance}
         boostLabel={boostLabel}
         onBeforeClose={save}
+        onMiniMode={enterMini}
         badge={
           <JourneyBadge
             ref={badgeRef}
@@ -53,7 +81,13 @@ function App() {
         }
       />
       {journeyOpen && (
-        <JourneyCard name={state.name} lifetime={state.lifetime} onRename={rename} onClose={closeJourney} />
+        <JourneyCard
+          name={state.name}
+          lifetime={state.lifetime}
+          onRename={rename}
+          onClose={closeJourney}
+          onMiniMode={enterMini}
+        />
       )}
       <Stage stage={stage} onTap={tap} />
       <UpgradePanel state={state} now={now} onBuy={buy} />

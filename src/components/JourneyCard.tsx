@@ -7,10 +7,11 @@ type JourneyCardProps = {
   lifetime: number;
   onRename: (name: string) => void;
   onClose: () => void;
+  onMiniMode: () => void;
 };
 
 /** Pop-up from the Journey badge: Fed's name, stage, lifetime clicks and progress. */
-export function JourneyCard({ name, lifetime, onRename, onClose }: JourneyCardProps) {
+export function JourneyCard({ name, lifetime, onRename, onClose, onMiniMode }: JourneyCardProps) {
   const { index, stage, next, progress } = journey(lifetime);
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(name);
@@ -109,7 +110,7 @@ export function JourneyCard({ name, lifetime, onRename, onClose }: JourneyCardPr
 
       <div className="journey-card__buttons">
         <button disabled title="Coming soon">Settings</button>
-        <button disabled title="Coming soon">Mini mode</button>
+        <button onClick={onMiniMode}>Mini mode</button>
       </div>
     </div>
   );
