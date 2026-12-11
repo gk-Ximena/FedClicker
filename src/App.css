@@ -178,6 +178,38 @@ body,
   outline: 2px solid var(--color-text-on-surface);
 }
 
+/* Mini mode button, left of the close button */
+.header__mini {
+  position: absolute;
+  right: 32px;
+  top: 7px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-bg-card);
+  cursor: pointer;
+}
+
+.header__mini:hover {
+  background: var(--color-bg-card-hover);
+}
+
+.header__mini:focus-visible {
+  outline: 2px solid var(--color-text-on-surface);
+}
+
+/* A small window: outlined rounded rectangle */
+.header__mini-icon {
+  width: 10px;
+  height: 12px;
+  border: 1.6px solid var(--color-text-on-surface);
+  border-radius: 2px;
+}
+
 /* ---------- Stage (63 → 348 px): Fed stands on the panel ---------- */
 .stage {
   position: relative;
@@ -832,4 +864,99 @@ body,
   .loading {
     transition: none;
   }
+}
+
+/* ---------- Mini widget (150 × 196, stays on top of other apps) ---------- */
+.mini {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 8px 8px 10px;
+  border: 1px solid var(--color-line);
+  background: var(--color-bg-ground);
+  overflow: hidden;
+}
+
+.mini__balance {
+  margin: 0;
+  max-width: 100px; /* leaves room for the expand button */
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini__expand {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-bg-card);
+  cursor: pointer;
+}
+
+.mini__expand svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--color-text-on-surface);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mini__expand:hover {
+  background: var(--color-bg-card-hover);
+}
+
+.mini__expand:focus-visible {
+  outline: 2px solid var(--color-text-on-surface);
+}
+
+.mini__fed {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+}
+
+/* Fed at about half size (the drawings are 201 × 259) */
+.mini__fed img {
+  display: block;
+  width: 96px;
+  height: 124px;
+}
+
+.mini__boost {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--color-bg-card);
+  color: var(--color-text-on-surface);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.mini__boost img {
+  width: 12px;
+  height: 12px;
+}
+
+.float--small {
+  font-size: 13px;
 }

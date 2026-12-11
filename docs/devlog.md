@@ -272,3 +272,37 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - The stage (24) and economy (31) suites still pass.
 
 **Next:** the mini widget that stays on top of other apps, on `feature/mini-widget`.
+
+---
+
+## Step 11 — Mini widget
+
+**Branch:** `feature/mini-widget` → `develop`
+
+**What it is:** a small 150 × 196 window that **stays on top of other apps**, so Fed keeps you company while you work (from the Figma "Mini widget prototype").
+
+**How to open and close it**
+- A new **mini mode button** in the header, next to the X (a small window icon).
+- The **"Mini mode"** button in the Journey card now works too.
+- In the widget, the **expand button** (top-right arrows) brings back the full window.
+
+**Inside the widget** (`src/components/MiniWidget.tsx`)
+- The **balance** at the top.
+- **Fed** at half size, still tappable, with small "+N" floats.
+- A **boost pill** ("x2 · 42s") only while a cozy boost is running.
+- Drag the widget from anywhere except Fed and the buttons.
+- The game keeps ticking and saving the whole time; only the view changes.
+
+**Window code** (`src/platform/window.ts`)
+- All the Tauri window calls live in one file: resize to 150 × 196 or 398 × 572, turn "always on top" on/off, and close.
+- When the game runs in a normal browser (tests, a future web build), these calls do nothing instead of crashing.
+- New window permissions in `src-tauri/capabilities/default.json`: `allow-set-size` and `allow-set-always-on-top`.
+
+**Tested**
+- 22 browser checks at the real 150 × 196 size: the header button, the widget replacing the full UI, the balance kept both ways, taps (and their value) in mini, floats, the boost pill appearing and disappearing, the Journey card button, keyboard use (Enter on Fed and on expand), and nothing overflowing.
+- The economy (31), stage (24) and save (13) suites still pass.
+- **To check on Windows:** the real resize and always-on-top need the Tauri app (`npm run tauri dev`).
+
+**Ideas for later:** rounded corners with a transparent window, remembering where the widget was placed, and a Settings option to turn "always on top" off.
+
+**Next:** Fed's scene (home items in the background) and boost animations, on `feature/fed-scene`.

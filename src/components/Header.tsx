@@ -1,5 +1,5 @@
-import { getCurrentWindow } from "@tauri-apps/api/window";
 import type { ReactNode } from "react";
+import { closeWindow } from "../platform/window";
 
 type HeaderProps = {
   /** The coins: clicks you can spend. */
@@ -10,9 +10,11 @@ type HeaderProps = {
   badge: ReactNode;
   /** Runs right before the window closes (saves the game). */
   onBeforeClose?: () => void;
+  /** Switch to the small always-on-top widget. */
+  onMiniMode: () => void;
 };
 
-export function Header({ balance, boostLabel, badge, onBeforeClose }: HeaderProps) {
+export function Header({ balance, boostLabel, badge, onBeforeClose, onMiniMode }: HeaderProps) {
   const shown = Math.floor(balance).toLocaleString();
   return (
     // The header doubles as the window's drag handle (the window has no title bar).
@@ -26,11 +28,15 @@ export function Header({ balance, boostLabel, badge, onBeforeClose }: HeaderProp
         {boostLabel && <span className="header__boost">{boostLabel}</span>}
       </div>
 
+      <button className="header__mini" onClick={onMiniMode} aria-label="Mini mode" title="Mini mode">
+        <span className="header__mini-icon" aria-hidden="true" />
+      </button>
+
       <button
         className="header__close"
         onClick={() => {
           onBeforeClose?.();
-          getCurrentWindow().close();
+          closeWindow();
         }}
         aria-label="Close Fed Clicker"
       >
