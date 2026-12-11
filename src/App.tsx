@@ -1,30 +1,28 @@
 import { Header } from "./components/Header";
 import { Stage } from "./components/Stage";
 import { UpgradePanel } from "./components/UpgradePanel";
-import { SUPER_BOOST_MULTIPLIER } from "./game/upgrades";
-import { useClicker } from "./hooks/useClicker";
+import { boostSecondsLeft, upgradesOfGoal } from "./game/gameState";
+import { useGame } from "./hooks/useGame";
 import "./App.css";
 
 function App() {
-  const game = useClicker();
+  const { state, now, tap, buy } = useGame();
+
+  // Header label for the first boost that is running, e.g. "Warm Blanket x2 · 42s".
+  const running = state.boosts.find((b) => b.endsAt > now);
+  let boostLabel: string | undefined;
+  if (running) {
+    for (let i = 0; i < state.goals && !boostLabel; i++) {
+      const u = upgradesOfGoal(state, i).find((x) => x.id === running.id);
+      if (u?.effect.kind === "boost") boostLabel = `${u.name} x${u.effect.multiplier} · ${boostSecondsLeft(state, u.id, now)}s`;
+    }
+  }
 
   return (
     <main className="game">
-      <Header
-        totalClicks={game.totalClicks}
-        boostLabel={
-          game.boostActive
-            ? `Boost x${SUPER_BOOST_MULTIPLIER} · ${game.boostSecondsLeft}s`
-            : undefined
-        }
-      />
-      <Stage onTap={game.tap} />
-      <UpgradePanel
-        balance={game.balance}
-        boostSecondsLeft={game.boostSecondsLeft}
-        statusOf={game.statusOf}
-        onBuy={game.buy}
-      />
+      <Header balance={state.balance} boostLabel={boostLabel} />
+      <Stage onTap={tap} />
+      <UpgradePanel state={state} now={now} onBuy={buy} />
     </main>
   );
 }
