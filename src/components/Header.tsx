@@ -8,9 +8,11 @@ type HeaderProps = {
   boostLabel?: string;
   /** The Journey badge, on the left. */
   badge: ReactNode;
+  /** Runs right before the window closes (saves the game). */
+  onBeforeClose?: () => void;
 };
 
-export function Header({ balance, boostLabel, badge }: HeaderProps) {
+export function Header({ balance, boostLabel, badge, onBeforeClose }: HeaderProps) {
   const shown = Math.floor(balance).toLocaleString();
   return (
     // The header doubles as the window's drag handle (the window has no title bar).
@@ -26,7 +28,10 @@ export function Header({ balance, boostLabel, badge }: HeaderProps) {
 
       <button
         className="header__close"
-        onClick={() => getCurrentWindow().close()}
+        onClick={() => {
+          onBeforeClose?.();
+          getCurrentWindow().close();
+        }}
         aria-label="Close Fed Clicker"
       >
         X
