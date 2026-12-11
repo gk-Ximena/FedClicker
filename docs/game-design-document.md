@@ -43,7 +43,8 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 
 - Fed arrives as an **egg**: the game starts with the egg appearing in its little window. As you care for it, tiny cracks spread across the shell, a sign that someone is about to hatch.
 - Fed grows through **stages**: egg → egg with legs → egg with arms and a face peeking through the shell → the ending.
-- **Ending: Hatched** (chosen). Fed breaks out, wearing the top of the shell as a hat and the bottom like pants. Fed's body is **not a plain circle**: three shapes are drawn in Figma (**Bean**, **Bun**, **Mochi**), to be chosen.
+- **Ending: Hatched** (chosen). Fed breaks out, wearing the top of the shell as a hat and the bottom like pants. Fed's body is a **Bean shape covered in soft fur** (a little ball of fur with a fluffy edge), with smooth little arms and legs and the original shoes.
+- **Endless mode:** after the ending, Fed loses the shell (**Free** look, already drawn). This is the base for **clothes and outfits** to be designed later.
 - Along the way, Fed's little scene fills up (plants, lights, furniture), and new upgrades and cosmetics unlock. After the ending, you can keep playing.
 
 ---
@@ -109,7 +110,8 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 | 1 · Egg | Start | Speckled eggshell, one small crack |
 | 2 · Egg + legs | 40,000 | Legs and shoes poke out; more cracks |
 | 3 · Arms + face | 3,000,000 | Little arms; Fed's eyes and smile peek through a hole in the shell |
-| Ending | 60,000,000 | **Hatched**: shell hat and shell pants; body shape Bean, Bun or Mochi (to be chosen) |
+| 4 · Hatched (ending) | 60,000,000 | Furry Bean Fed with the shell hat and shell pants |
+| 5 · Free (endless) | After the ending | Furry Bean Fed without the shell; base for clothes later |
 
 ### Pacing (simulated)
 
@@ -120,13 +122,13 @@ With about 10 minutes of active tapping at the start and then occasional taps: t
 ## Window and Modes
 
 - **Normal mode:** the 398 × 572 game window (header, Fed's scene, upgrade panel). No system title bar: drag by the header. Next to the X, a **mini mode** button.
-- **Mini mode (widget):** a small window (150 × 196) that **stays on top of other apps**. It shows the **balance**, **Fed** (tap to earn) and, while a boost runs, a **tiny boost timer**. An expand button opens the full window. *Clickable prototype in Figma: flow "Fed Clicker — mini widget".*
+- **Mini mode (widget, approved):** a small window (150 × 196) that **stays on top of other apps**. It shows the **balance**, **Fed** (tap to earn) and, while a boost runs, a **tiny boost timer**. An expand button opens the full window. *Clickable prototype in Figma: flow "Fed Clicker — mini widget".*
 
 ## Header box (left of the balance)
 
-There's no account system: everything is saved on the computer. Ideas (mocked up in Figma):
+There's no account system: everything is saved on the computer. **Chosen: Fed's journey.** It's now part of the Header component in Figma (Journey badge + Journey card). The other ideas, kept for reference:
 
-- **A · Fed's journey (recommended):** a round badge with Fed's current stage and a ring that fills toward the next stage. Tapping it opens Fed's journey: a name you can change, the stage, lifetime clicks, progress, and shortcuts to Settings and Mini mode.
+- **A · Fed's journey (chosen):** a round badge with Fed's current stage and a ring that fills toward the next stage. Tapping it opens Fed's journey: a name you can change, the stage, lifetime clicks, progress, and shortcuts to Settings and Mini mode.
 - **B · Settings button:** a gear for sound, music, language, mini mode and "always on top".
 - **C · Name tag:** shows the name the player gives Fed.
 
@@ -218,6 +220,7 @@ See [market research](market-research.md) for details and lessons.
 | Save progress | To do |
 | Upgrade system (goals, categories, icons) and Fed egg stages — Figma | Done (proposal) |
 | Mini widget prototype, header box ideas — Figma | Done (proposal) |
+| Furry Bean Fed, Journey badge in the header — Figma | Done |
 | Code: goals, new upgrades, auto-click, Fed stages | To do |
 | Themed upgrades, cosmetics, scene | To do |
 | Mini mode | To do |

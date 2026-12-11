@@ -158,3 +158,11 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - New icons: Cookie Jar and Tea Party. The "All upgrades" sheet and the mockups are rebuilt with the categories.
 - **Mini widget** (balance, Fed, boost timer, expand button) and a **clickable prototype**: a desktop with the widget always on top ↔ the full window with a new mini-mode button. Flow "Fed Clicker — mini widget".
 - **Header box ideas:** A · Fed's journey badge (recommended), B · Settings, C · Name tag.
+
+**Update: Fed's final look and the header**
+- **Body:** the Bean shape, covered in **soft fur** (a fluffy, tufted edge), with smooth little arms and legs and the original shoes.
+- **Ending (Hatched):** furry Fed wears the shell hat and shell pants.
+- **Endless mode (Free):** furry Fed without the shell, the base for clothes later.
+- **Fed stages** set: Egg → Legs → Arms + face → Hatched → Free.
+- **Header:** the profile square is now the **Journey badge** (Fed's stage in a progress ring). The pop-up is a **Journey card** component.
+- **Mini widget:** approved.
