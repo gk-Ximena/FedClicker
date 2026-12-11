@@ -137,3 +137,24 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - A **Fed stages** component set (Egg, Legs, Arms + face, Hatched, Almost hatched), refining the original drawing: a real egg shape, speckles, growing cracks, and the face peeking through the shell.
 
 **Next:** build the new system in code: goals, the 18 upgrades, per-second earnings and Fed's stages.
+
+---
+
+## Step 7 — Upgrade categories, mini widget and Fed's final form
+
+**Branch:** `docs/upgrade-categories` → `develop` (design only)
+
+**Decisions**
+- **Ending A (Hatched)** chosen. Fed's hatched body won't be a plain circle: three options drawn in Figma (**Bean**, **Bun**, **Mochi**).
+- Upgrades now have **categories**, each with a colored tag on its card:
+  - **Snacks:** +N per click; favorites come back stronger.
+  - **Home items:** once in the whole game; they stay in Fed's scene and **auto-click**, and get **level-ups** later.
+  - **Cozy boosts:** one use per card, timed, with an animation. They replace Super Boost.
+  - **Toys:** rare and random, they **multiply your clicks ×2–×5 forever**, but not home items.
+- Pacing re-simulated with the new mix: hatching in about 23 hours of play (around day 6–7 at 4 hours a day).
+
+**Figma**
+- **Tag** component (Snack, Home, Lv 2, Boost, Rare toy) on every Upgrade Card; long names now cut off with "…".
+- New icons: Cookie Jar and Tea Party. The "All upgrades" sheet and the mockups are rebuilt with the categories.
+- **Mini widget** (balance, Fed, boost timer, expand button) and a **clickable prototype**: a desktop with the widget always on top ↔ the full window with a new mini-mode button. Flow "Fed Clicker — mini widget".
+- **Header box ideas:** A · Fed's journey badge (recommended), B · Settings, C · Name tag.
