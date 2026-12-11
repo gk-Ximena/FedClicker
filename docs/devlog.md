@@ -166,3 +166,9 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
 - **Fed stages** set: Egg → Legs → Arms + face → Hatched → Free.
 - **Header:** the profile square is now the **Journey badge** (Fed's stage in a progress ring). The pop-up is a **Journey card** component.
 - **Mini widget:** approved.
+
+**Update: Figma tidy-up and clothing samples**
+- **Stage 3:** fur tufts now poke out of the hole in the shell.
+- **Free Fed (endless mode):** the body now sits right on its shoes, like a furball with feet.
+- **Clothing samples:** a *Clothing* component set with slots (Hat, Neck, Body) and three sample outfits: beanie + scarf, sweater, beanie + sweater. Each piece is drawn on Fed's canvas so it stacks on top.
+- **Figma file reorganized:** the *Fed Clicker* page now has 4 sections (Components, Upgrades, Fed, Mini widget prototype). An *Archive* page holds the original v1 design and the earlier options. Nothing was deleted, and a version was saved before the tidy-up.

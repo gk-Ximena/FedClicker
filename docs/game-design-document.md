@@ -44,7 +44,7 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 - Fed arrives as an **egg**: the game starts with the egg appearing in its little window. As you care for it, tiny cracks spread across the shell, a sign that someone is about to hatch.
 - Fed grows through **stages**: egg → egg with legs → egg with arms and a face peeking through the shell → the ending.
 - **Ending: Hatched** (chosen). Fed breaks out, wearing the top of the shell as a hat and the bottom like pants. Fed's body is a **Bean shape covered in soft fur** (a little ball of fur with a fluffy edge), with smooth little arms and legs and the original shoes.
-- **Endless mode:** after the ending, Fed loses the shell (**Free** look, already drawn). This is the base for **clothes and outfits** to be designed later.
+- **Endless mode:** after the ending, Fed loses the shell (**Free** look: a furball sitting right on its shoes). This is the base for a **clothing system** (to be designed). Clothes come in **slots** (Hat, Neck, Body; one item per slot, mixable), each drawn on Fed's canvas so it stacks on top. Samples in Figma: Beanie, Scarf, Sweater.
 - Along the way, Fed's little scene fills up (plants, lights, furniture), and new upgrades and cosmetics unlock. After the ending, you can keep playing.
 
 ---
@@ -109,7 +109,7 @@ Fed Clicker is a calm, mostly idle desktop companion. Fed, a gentle and sleepy l
 |---|---|---|
 | 1 · Egg | Start | Speckled eggshell, one small crack |
 | 2 · Egg + legs | 40,000 | Legs and shoes poke out; more cracks |
-| 3 · Arms + face | 3,000,000 | Little arms; Fed's eyes and smile peek through a hole in the shell |
+| 3 · Arms + face | 3,000,000 | Little arms; Fed's eyes, smile and a few fur tufts peek through a hole in the shell |
 | 4 · Hatched (ending) | 60,000,000 | Furry Bean Fed with the shell hat and shell pants |
 | 5 · Free (endless) | After the ending | Furry Bean Fed without the shell; base for clothes later |
 
