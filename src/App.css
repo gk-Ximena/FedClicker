@@ -44,6 +44,7 @@ body,
 }
 
 .game {
+  position: relative; /* the Journey card floats over the game */
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -66,14 +67,67 @@ body,
   color: var(--color-text-on-surface);
 }
 
-.header__profile {
+/* Journey badge: Fed's stage inside a ring that fills toward the next stage */
+.journey-badge {
   position: absolute;
   left: 12px;
   top: 9px;
   width: 45px;
   height: 45px;
-  border-radius: 5px;
-  background: var(--color-bg-profile);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-bg-card);
+  cursor: pointer;
+}
+
+.journey-badge:focus-visible {
+  outline: 2px solid var(--color-text-on-surface);
+  outline-offset: 2px;
+}
+
+.journey-badge__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg); /* start the ring at the top */
+}
+
+.journey-badge__ring circle {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 3;
+}
+
+.journey-badge__track {
+  opacity: 0.25;
+}
+
+.journey-badge__progress {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 400ms ease-out;
+}
+
+.journey-badge__thumb {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.journey-badge__fed {
+  width: 30px;
+  height: auto;
+  transform: translateY(1px);
+}
+
+.journey-badge__fed--late {
+  width: 36px;
+  transform: translateY(3px);
 }
 
 /* Total + boost stay in fixed rows so nothing jumps when a boost starts */
@@ -449,5 +503,177 @@ body,
   .upgrade-card--active,
   .goal-group {
     animation: none;
+  }
+}
+
+/* ---------- Fed growing ---------- */
+.fed--grow {
+  transform-origin: 50% 100%;
+  animation: fed-grow 700ms ease-out;
+}
+
+@keyframes fed-grow {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+.stage__message {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  left: 0;
+  margin: 0;
+  font-size: 14px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.stage__message:not(:empty) {
+  animation: message-in 400ms ease-out;
+}
+
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- Journey card (pop-up from the badge) ---------- */
+.journey-card {
+  position: absolute;
+  top: 69px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  width: 260px;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--color-bg-card);
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    0 10px 30px rgb(0 0 0 / 0.35);
+  color: var(--color-text-on-surface);
+  outline: none;
+  animation: message-in 200ms ease-out;
+}
+
+.journey-card__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.journey-card__fed {
+  width: 52px;
+  height: auto;
+}
+
+.journey-card__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.journey-card__name {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: 600 20px/24px "Intel One Mono", ui-monospace, monospace;
+  text-align: left;
+  cursor: pointer;
+}
+
+.journey-card__name:focus-visible,
+.journey-card__buttons button:focus-visible {
+  outline: 2px solid var(--color-text-on-surface);
+  outline-offset: 2px;
+}
+
+.journey-card__hint {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 12px;
+}
+
+.journey-card__input {
+  width: 150px;
+  padding: 2px 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-bg-panel);
+  color: inherit;
+  font: 600 20px/24px "Intel One Mono", ui-monospace, monospace;
+}
+
+.journey-card__stage,
+.journey-card__muted {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.journey-card__line {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.journey-card__bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--color-bg-card-muted);
+}
+
+.journey-card__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-line);
+  transition: width 400ms ease-out;
+}
+
+.journey-card__buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.journey-card__buttons button {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-bg-card-hover);
+  color: inherit;
+  font: 500 12px/16px "Intel One Mono", ui-monospace, monospace;
+}
+
+.journey-card__buttons button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fed--grow,
+  .stage__message:not(:empty),
+  .journey-card {
+    animation: none;
+  }
+  .journey-badge__progress,
+  .journey-card__bar span {
+    transition: none;
   }
 }

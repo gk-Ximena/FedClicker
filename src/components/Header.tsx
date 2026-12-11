@@ -1,19 +1,21 @@
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import type { ReactNode } from "react";
 
 type HeaderProps = {
   /** The coins: clicks you can spend. */
   balance: number;
   /** Shown under the balance only while a boost is running, e.g. "Warm Blanket x2 · 42s". */
   boostLabel?: string;
+  /** The Journey badge, on the left. */
+  badge: ReactNode;
 };
 
-export function Header({ balance, boostLabel }: HeaderProps) {
+export function Header({ balance, boostLabel, badge }: HeaderProps) {
   const shown = Math.floor(balance).toLocaleString();
   return (
     // The header doubles as the window's drag handle (the window has no title bar).
     <header className="header" data-tauri-drag-region>
-      {/* Profile: placeholder until profiles are designed */}
-      <div className="header__profile" aria-hidden="true" />
+      {badge}
 
       <div className="header__info" data-tauri-drag-region>
         <span className="header__total" aria-label={`Balance: ${shown} clicks`}>

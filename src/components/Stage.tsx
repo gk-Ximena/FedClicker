@@ -1,14 +1,33 @@
-import { useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { STAGES } from "../game/stages";
 import { Fed } from "./Fed";
 
 type Float = { id: number; x: number; y: number; value: number };
 
 type StageProps = {
+  /** Fed's current stage (index in STAGES). */
+  stage: number;
   onTap: () => number;
 };
 
-export function Stage({ onTap }: StageProps) {
+/** How long the "Fed grew…" message stays. */
+const MESSAGE_MS = 3500;
+
+export function Stage({ stage, onTap }: StageProps) {
   const [floats, setFloats] = useState<Float[]>([]);
+  const [message, setMessage] = useState("");
+
+  // When Fed reaches a new stage (not on first load), show its message for a moment.
+  const shownStage = useRef(stage);
+  useEffect(() => {
+    if (stage > shownStage.current) {
+      setMessage(STAGES[stage].message);
+      const timer = setTimeout(() => setMessage(""), MESSAGE_MS);
+      shownStage.current = stage;
+      return () => clearTimeout(timer);
+    }
+    shownStage.current = stage;
+  }, [stage]);
   const nextId = useRef(0);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -33,8 +52,12 @@ export function Stage({ onTap }: StageProps) {
   return (
     <div className="stage" ref={stageRef}>
       <button className="fed-button" onClick={handleTap} aria-label="Tap Fed">
-        <Fed />
+        <Fed stage={stage} />
       </button>
+
+      <p className="stage__message" role="status">
+        {message}
+      </p>
 
       {floats.map((f) => (
         <span
