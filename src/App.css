@@ -13,6 +13,12 @@
   --color-text-on-ground: #f7efe6; /* ground and panel */
   --color-text-muted: #b9a797; /* cards you can't buy yet, or already own */
   --color-line: #f0bfa2;
+  /* Fed colors used outside Fed's drawings (loading screen) */
+  --color-fed-skin: #e7b394;
+  --color-fed-shell: #f7e6d8;
+  --color-fed-fur-light: #f3cdb3;
+  --color-fed-crack: #a9806b;
+  --color-fed-eye-white: #fff8f0;
   /* Icon / tag colors (color/icon/* in Figma) */
   --color-icon-peach: #f0bfa2;
   --color-icon-cream: #f7e6d8;
@@ -674,6 +680,156 @@ body,
   }
   .journey-badge__progress,
   .journey-card__bar span {
+    transition: none;
+  }
+}
+
+/* ---------- Loading screen (egg filling with warm liquid) ---------- */
+.loading {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--color-bg-ground);
+  color: var(--color-text-on-ground);
+  transition: opacity 400ms ease-out;
+}
+
+.loading--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading__title {
+  margin: 96px 0 40px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 44px;
+}
+
+.loading__egg {
+  width: 128px;
+  height: 160px;
+  overflow: visible;
+}
+
+.loading__inside {
+  fill: var(--color-bg-card);
+}
+
+.loading__level {
+  transition: transform 300ms ease-out;
+}
+
+.loading__wave {
+  fill: var(--color-fed-skin);
+  animation: wave-slide 2.4s linear infinite;
+}
+
+.loading__wave--back {
+  fill: var(--color-fed-fur-light);
+  opacity: 0.35;
+  animation-duration: 3.2s;
+  animation-direction: reverse;
+  translate: 0 -4px;
+}
+
+@keyframes wave-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(80px); /* one full wave, so the loop is seamless */
+  }
+}
+
+.loading__bubbles circle {
+  fill: var(--color-fed-eye-white);
+  opacity: 0;
+  animation: bubble 2s ease-in infinite;
+}
+
+.loading__bubbles circle:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.loading__bubbles circle:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.loading__outline {
+  fill: none;
+  stroke: var(--color-fed-shell);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+
+.loading__crack {
+  fill: none;
+  stroke: var(--color-fed-crack);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+.loading__crack--on {
+  opacity: 1;
+}
+
+.loading__percent {
+  margin: 28px 0 0;
+  font-size: 20px;
+  line-height: 26px;
+}
+
+.loading__message {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.loading__bar {
+  width: 180px;
+  height: 6px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--color-bg-card);
+}
+
+.loading__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading__wave,
+  .loading__bubbles circle {
+    animation: none;
+  }
+  .loading__level,
+  .loading {
     transition: none;
   }
 }

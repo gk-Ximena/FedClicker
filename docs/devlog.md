@@ -244,3 +244,31 @@ Compared the app to the Figma frame "Incremental" (398 × 572) and fixed what di
   - After a rename, Escape stopped closing the card.
 
 **Next:** saving progress and the loading screen, on `feature/save-progress`.
+
+---
+
+## Step 10 — Saving progress and the loading screen
+
+**Branch:** `feature/save-progress` → `develop`
+
+**Saving**
+- Progress is **saved on the player's computer**: the app's local storage, which Tauri keeps in the game's own data folder. No account or internet needed.
+- **When it saves:** every 5 seconds, right after buying, unlocking a goal or renaming Fed, when the window is hidden, and just before the X closes the game.
+- **Only while open:** on load, the clock starts from "now", so nothing is earned while the game is closed. A boost that was running keeps its end time, so it has usually finished by the time you're back.
+- **Safe loading** (`src/game/save.ts`): the save has a version number, and every value is checked when loading.
+  - Missing values get defaults.
+  - Wrong or negative numbers, unknown toys, duplicates and over-long names are cleaned up.
+  - An unreadable save never crashes the game: it starts fresh and keeps the old data under a backup key.
+- All saving lives in `save.ts`, so it can be swapped for a real save file later without touching the rest of the game.
+
+**Loading screen** (`src/components/LoadingScreen.tsx`, from the Figma design)
+- The egg fills with warm peach liquid: a sliding wavy surface, a lighter wave behind it and rising bubbles. A small crack appears near the end.
+- Below the egg: the percentage, a cozy message ("Warming up the nest…", "Fluffing the blankets…", "Fed is waking up…", "Ready!") and a progress bar.
+- **Real loading:** it preloads Fed's 5 stages, every upgrade icon and the fonts. It shows for at least 1.6 s so the egg can fill, then says "Ready!" and fades into the game. You can drag the window from it. "Reduce motion" turns off the wave and bubbles.
+
+**Tested**
+- 16 save/load checks: an empty save, a round trip, no earnings while closed, the version number, broken JSON plus the backup, a partial save, tampered values and storage being blocked.
+- 13 browser checks: the loading screen's percentages, messages and crack, it disappearing; reopening restores the balance, upgrades and name; nothing earned after 10 minutes closed; a broken save leading to a fresh game.
+- The stage (24) and economy (31) suites still pass.
+
+**Next:** the mini widget that stays on top of other apps, on `feature/mini-widget`.

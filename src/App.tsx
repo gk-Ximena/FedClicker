@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from "react";
 import { Header } from "./components/Header";
 import { JourneyBadge } from "./components/JourneyBadge";
 import { JourneyCard } from "./components/JourneyCard";
+import { LoadingScreen } from "./components/LoadingScreen";
 import { Stage } from "./components/Stage";
 import { UpgradePanel } from "./components/UpgradePanel";
 import { boostSecondsLeft, upgradesOfGoal } from "./game/gameState";
@@ -10,12 +11,16 @@ import { useGame } from "./hooks/useGame";
 import "./App.css";
 
 function App() {
-  const { state, now, tap, buy, rename } = useGame();
+  const { state, now, tap, buy, rename, save } = useGame();
   const { index: stage, progress } = journey(state.lifetime);
 
   // Journey card open/close. Focus goes back to the badge when it closes.
   const [journeyOpen, setJourneyOpen] = useState(false);
   const badgeRef = useRef<HTMLButtonElement>(null);
+  // The loading screen covers the game until it has finished.
+  const [loading, setLoading] = useState(true);
+  const finishLoading = useCallback(() => setLoading(false), []);
+
   const closeJourney = useCallback(() => {
     setJourneyOpen(false);
     badgeRef.current?.focus();
@@ -36,6 +41,7 @@ function App() {
       <Header
         balance={state.balance}
         boostLabel={boostLabel}
+        onBeforeClose={save}
         badge={
           <JourneyBadge
             ref={badgeRef}
@@ -51,6 +57,7 @@ function App() {
       )}
       <Stage stage={stage} onTap={tap} />
       <UpgradePanel state={state} now={now} onBuy={buy} />
+      {loading && <LoadingScreen onDone={finishLoading} />}
     </main>
   );
 }
